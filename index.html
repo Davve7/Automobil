@@ -37,6 +37,8 @@
 .doc-icon{width:34px;height:34px;display:grid;place-items:center;background:var(--tint);border-radius:9px;flex:none}
 @media(max-width:440px){.feature-form{grid-template-columns:1fr}.feature-form .wide{grid-column:auto}}
 
+.nozzle-w{width:22px;height:22px;flex:none;display:inline-grid;place-items:center}
+.nozzle-w svg{width:22px;height:22px}
 </style>
 <title>Automobil</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Figtree:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap">
@@ -416,7 +418,7 @@ input,textarea,select{background:#0b1422;border-color:#2a3c56;border-radius:9px}
         <label><span id="e-unit-t">Kč/l</span><input id="e-unit" inputmode="decimal"></label>
         <label>Celkem Kč<input id="e-total" inputmode="decimal"></label>
       </div>
-      <label class="check"><input type="checkbox" id="e-full" checked><span id="e-full-t">Plná nádrž</span></label>
+      <label class="check"><input type="checkbox" id="e-full"><span id="e-full-t">Plná nádrž</span></label>
       <label class="check"><input type="checkbox" id="e-missed"><span>Předchozí tankování jsem nezapsal</span></label>
       <label>Pumpa<input id="e-station" maxlength="60" list="e-stations" placeholder="nepovinné"></label>
       <datalist id="e-stations"></datalist>
@@ -439,6 +441,22 @@ input,textarea,select{background:#0b1422;border-color:#2a3c56;border-radius:9px}
 </div>
 
 <!-- data -->
+<div class="sheet" id="lsheet" hidden>
+  <form class="panel" id="lform" autocomplete="off" novalidate>
+    <h2>Nabíjení ze Sledování elektřiny</h2>
+    <p>Načte nabíjení, která tam zapisuješ. Aplikace jen čte, nic tam nemění. Heslo se neukládá, uloží se jen obnovovací klíč pro další načítání.</p>
+    <label>Firebase Database URL<input id="l-url" type="url" placeholder="https://…firebasedatabase.app"></label>
+    <label>Web API klíč<input id="l-key" autocomplete="off" placeholder="AIza…"></label>
+    <label>E-mail<input id="l-email" type="email" autocomplete="username"></label>
+    <label>Heslo<input id="l-pass" type="password" autocomplete="current-password"></label>
+    <label>Vozidlo (hybrid)<select id="l-veh"></select></label>
+    <label>Počítat od<input id="l-from" type="date"></label>
+    <p class="msg" id="l-msg" hidden></p>
+    <div class="btns"><button class="btn pri" id="l-go" type="submit">Přihlásit a načíst</button></div>
+    <div class="btns"><button class="btn" id="l-now" type="button" hidden>Načíst znovu</button><button class="btn del" id="l-off" type="button" hidden>Odpojit</button></div>
+    <button class="btn" id="l-cancel" type="button">Zavřít</button>
+  </form>
+</div>
 <div class="sheet" id="bsheet" hidden>
   <div class="panel">
     <h2>Záloha a data</h2>
@@ -459,6 +477,8 @@ input,textarea,select{background:#0b1422;border-color:#2a3c56;border-radius:9px}
         <button class="btn" id="b-read" type="button">Načíst text</button>
       </div>
     </details>
+    <h4>Nabíjení</h4>
+    <button class="btn" id="b-link" type="button">Nabíjení ze Sledování elektřiny</button>
     <h4>Export</h4>
     <button class="btn" id="b-csv" type="button">Záznamy do Excelu</button>
     <button class="btn" id="b-close" type="button">Zavřít</button>
@@ -510,27 +530,31 @@ function odoAt(pts,s){
 }
 const kmBetween=(pts,a,b)=>Math.max(0,odoAt(pts,serial(b))-odoAt(pts,serial(a)-1));
 function makeCtx(vehicles,entries){
+  const extra=assignedCharges();
   return vehicles.map(v=>{
-    const es=entries.filter(e=>e.vid===v.id);
+    const es=[...entries,...extra].filter(e=>e.vid===v.id);
     return {v,es,pts:odoPoints(v,es),segs:consumption(es.filter(e=>e.kind==="fuel"&&e.energyType!=="electric"))};
   });
 }
 /* everything the app reports for a set of vehicles between two days, inclusive */
 function periodStats(ctx,a,b,groupOf){
-  const out={cost:0,fuelCost:0,electricCost:0,electricQty:0,groups:{},cats:{},km:0,dist:0,qty:0,count:0,mixed:false,unit:null,fuelQty:0};
+  const out={cost:0,fuelCost:0,electricCost:0,electricQty:0,kwhKm:0,kwhQty:0,groups:{},cats:{},km:0,dist:0,qty:0,count:0,mixed:false,unit:null,fuelQty:0};
   for(const c of ctx){
+    let eq=0;
     for(const e of c.es){
       if(e.date<a||e.date>b)continue;
+      if(e.kind==="fuel"&&e.energyType==="electric")eq+=e.qty;
       const amt=e.kind==="fuel"?e.total:e.amount,cat=e.kind==="fuel"?"fuel":e.cat,g=e.kind==="fuel"?"fuel":groupOf(e.cat);
       out.cost+=amt;out.count++;out.groups[g]=(out.groups[g]||0)+amt;out.cats[cat]=(out.cats[cat]||0)+amt;
       if(e.kind==="fuel"){if(e.energyType==="electric"){out.electricCost+=amt;out.electricQty+=e.qty}else{out.fuelCost+=amt;out.fuelQty+=e.qty}}
     }
-    out.km+=kmBetween(c.pts,a,b);
+    const kmC=kmBetween(c.pts,a,b);out.km+=kmC;if(eq>0){out.kwhKm+=kmC;out.kwhQty+=eq}
     const unit=c.v.unit;let used=false;
     for(const s of c.segs)if(s.date>=a&&s.date<=b){out.dist+=s.dist;out.qty+=s.qty;used=true}
     if(used){if(out.unit&&out.unit!==unit)out.mixed=true;out.unit=unit}
   }
   out.perKm=out.km>0?out.cost/out.km:null;
+  out.kwhPer100=out.kwhKm>0?out.kwhQty/out.kwhKm*100:null;
   out.cons=out.dist>0&&!out.mixed?out.qty/out.dist*100:null;
   return out;
 }
@@ -603,9 +627,12 @@ function armed(btn,label,ask){if(btn.dataset.arm){delete btn.dataset.arm;btn.cla
 const CAR=`<svg viewBox="0 0 200 80" fill="none" aria-hidden="true"><path d="M8 58V46c0-4 3-6 7-7l26-5 20-16c3-2 6-3 10-3h54c4 0 7 1 10 4l19 18 28 5c6 1 10 4 10 10v7h-14M46 58h-14M152 58H68" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M52 34l14-11c2-1 4-2 7-2h22v13zM103 21h25c3 0 5 1 7 3l11 10h-43z" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><circle cx="50" cy="60" r="14" stroke="currentColor" stroke-width="3"/><circle cx="50" cy="60" r="5" fill="currentColor"/><circle cx="162" cy="60" r="14" stroke="currentColor" stroke-width="3"/><circle cx="162" cy="60" r="5" fill="currentColor"/></svg>`;
 const MOTO=`<svg viewBox="0 0 200 100" fill="none" aria-hidden="true"><circle cx="42" cy="70" r="24" stroke="currentColor" stroke-width="3"/><circle cx="42" cy="70" r="5" fill="currentColor"/><circle cx="158" cy="70" r="24" stroke="currentColor" stroke-width="3"/><circle cx="158" cy="70" r="5" fill="currentColor"/><path d="M42 70l34-32h44l22-6M158 70l-22-52h-14M78 38l14 32h24l14-26M92 70l-50 0" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M72 38c2-10 12-13 26-12 12 1 22 5 26 12z" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><path d="M38 40h36" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>`;
 const shape=v=>v.type==="moto"?MOTO:CAR;
+const KM_MIN=500,KM_MAX=1000,HOME_STATION="Tesco Jihlava";
+const NOZZLE=`<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 21V5a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v16M3 21h12"/><path d="M5.5 8h6"/><path d="M14 9h1.5a2 2 0 0 1 2 2v5a1.5 1.5 0 0 0 3 0V8.5l-2.5-2.5"/></svg>`;
 
 /* ---------- state ---------- */
 let vehicles=[],entries=[],photos={},meta={lastBackup:null},sample=false,services=[],documents=[];
+let charges=[],chargeLink=null;
 let view="home",vsel="all",kindF="all",period="m",year=+todayIso.slice(0,4),metric="cost",selBucket=null,logLimit=120;
 try{const v=localStorage.getItem("automobil-view");if(["home","garage","log","stats"].includes(v))view=v}catch(e){}
 const unitAttach=()=>vehicles.forEach(v=>v.unit=unitOf(v));
@@ -729,7 +756,7 @@ function openService(){
   $("s-date").value="";$("s-km").value="";$("s-name").value="";$("s-note").value="";
   $("ssheet").hidden=false;lock(true);
 }
-$("s-cancel").addEventListener("click",closeTop);
+$("s-cancel").addEventListener("click",()=>closeTop());
 $("sform").addEventListener("submit",async e=>{
   e.preventDefault();const name=$("s-name").value.trim(),km=num($("s-km").value),date=$("s-date").value;
   if(!name)return; if(km!==null&&(Number.isNaN(km)||km<=0)){toast("Zkontroluj kilometrový limit.");return}
@@ -805,7 +832,7 @@ function renderLog(ctx){
   const kinds=[["all","Vše"],["fuel","Tankování"],...GROUPS.slice(1).map(g=>[g[0],g[1]])];
   $("kindF").innerHTML=kinds.map(([k,l])=>`<button type="button" class="chip" data-k="${k}" aria-pressed="${kindF===k}">${l}</button>`).join("");
   const hay=e=>[e.station,e.what,e.note,e.kind==="cost"?catName(e.cat):"tankování",vById(e.vid)?.name].join(" ").toLowerCase();
-  const list=entries.filter(e=>ids.has(e.vid)&&(kindF==="all"||(kindF==="fuel"?e.kind==="fuel":e.kind==="cost"&&groupOf(e.cat)===kindF))&&(!q||hay(e).includes(q)))
+  const list=[...entries,...assignedCharges()].filter(e=>ids.has(e.vid)&&(kindF==="all"||(kindF==="fuel"?e.kind==="fuel":e.kind==="cost"&&groupOf(e.cat)===kindF))&&(!q||hay(e).includes(q)))
     .sort((a,b)=>b.date.localeCompare(a.date)||(b.km-a.km));
   if(!list.length){$("log").innerHTML=`<div class="empty">${entries.length?"Tomu nic neodpovídá.":"Zatím žádné záznamy. Zapiš první tankování tlačítkem dole."}</div>`;return}
   const shown=list.slice(0,logLimit),months=[];
@@ -816,9 +843,9 @@ function renderLog(ctx){
     return `<section class="month"><div class="mhead"><h3 class="h3">${MONTHS[+mo-1]} ${y}</h3><b>${kc0(sumM[m.k])}</b></div><div class="rows">${m.rows.map(e=>{
       const v=vById(e.vid),s=segById[e.id];
       const col=e.kind==="fuel"?groupCol("fuel"):groupCol(groupOf(e.cat));
-      const title=e.kind==="fuel"?(e.energyType==="electric"?`Nabíjení ${fN(e.qty,2)} kWh`:`Tankování ${fN(e.qty,e.qty%1?2:0)} ${unitOf(v)}${e.full?"":" (doplnění)"}`):(e.what||catName(e.cat));
+      const title=e.kind==="fuel"?(e.energyType==="electric"?`Nabíjení ${fN(e.qty,2)} kWh`:`Tankování ${fN(e.qty,e.qty%1?2:0)} ${unitOf(v)}${e.energyType==="electric"?"":e.full?" · Plná":" · Dotankování"}`):(e.what||catName(e.cat));
       const bits=[fmtD(e.date)];if(many)bits.push(esc(v.name));if(e.km)bits.push(fN(e.km)+" km");if(e.kind==="fuel"&&e.station)bits.push(esc(e.station));if(e.kind==="cost"&&e.what)bits.push(catName(e.cat));
-      return `<button type="button" class="erow" data-e="${esc(e.id)}"><span class="edot" style="background:${col}"></span><span style="min-width:0"><span class="et" style="display:block">${esc(title)}</span><span class="em" style="display:block">${bits.join(" · ")}</span></span><span class="er"><b>${kc0(e.kind==="fuel"?e.total:e.amount)}</b>${s?`<small>${fN(s.val,1)} ${per100(unitOf(v))}</small>`:e.kind==="fuel"&&e.qty?`<small>${fN(e.total/e.qty,2)} Kč/${unitOf(v)}</small>`:""}</span></button>`}).join("")}</div></section>`}).join("")
+      return `<button type="button" class="erow" data-e="${esc(e.id)}">${e.kind==="fuel"&&e.energyType!=="electric"?`<span class="nozzle-w" style="color:${col}">${NOZZLE}</span>`:`<span class="edot" style="background:${col}"></span>`}<span style="min-width:0"><span class="et" style="display:block">${esc(title)}</span><span class="em" style="display:block">${bits.join(" · ")}</span></span><span class="er"><b>${kc0(e.kind==="fuel"?e.total:e.amount)}</b>${s?`<small>${fN(s.val,1)} ${per100(unitOf(v))}</small>`:e.kind==="fuel"&&e.qty?`<small>${fN(e.total/e.qty,2)} Kč/${unitOf(v)}</small>`:""}</span></button>`}).join("")}</div></section>`}).join("")
     +(list.length>logLimit?`<button type="button" class="btn" id="more">Zobrazit další (${list.length-logLimit})</button>`:"");
 }
 $("q").addEventListener("input",()=>{logLimit=120;render()});
@@ -859,7 +886,7 @@ function renderStats(){
     ["Náklady na km",s.perKm!=null?fN(s.perKm,2)+" Kč":"–","vše včetně paliva"],
     ["Spotřeba",s.cons!=null?fN(s.cons,1):"–",s.cons!=null?per100(unit):s.mixed?"různá paliva, vyber vozidlo":"chybí dvě plné nádrže"],
     ["Najeto",fN(Math.round(s.km))+" km",mo&&s.km?`${fN(Math.round(s.km/mo))} km za měsíc`:""],
-    ["Palivo",kc0(s.fuelCost),s.cost?`${fN(s.fuelCost/s.cost*100)} % nákladů`:""],["Elektřina",kc0(s.electricCost),s.electricQty?`${fN(s.electricQty,1)} kWh`:"bez nabíjení"]
+    ["Palivo",kc0(s.fuelCost),s.cost?`${fN(s.fuelCost/s.cost*100)} % nákladů`:""],["Elektřina",kc0(s.electricCost),s.electricQty?`${fN(s.electricQty,1)} kWh${s.kwhPer100!=null?` · ${fN(s.kwhPer100,1)} kWh/100 km`:""}`:"bez nabíjení"]
   ];
   html+=`<div class="tiles">${tiles.map(([l,v,n])=>`<div class="tile"><span>${l}</span><b>${v}</b><i>${esc(n)}</i></div>`).join("")}</div>`;
   const ms=[["cost","Náklady"],...(canCons?[["cons","Spotřeba"]]:[]),["km","Kilometry"],["perkm","Kč/km"]];
@@ -957,7 +984,7 @@ function showBucket(){
 if(window.ResizeObserver){let lastW=0;new ResizeObserver(es=>{const w=Math.round(es[0].contentRect.width);if(w!==lastW){lastW=w;if(view==="stats"&&chartState&&$("chart"))drawChart(makeCtx(selection(),entries))}}).observe(document.querySelector(".wrap"))}
 
 /* ---------- sheets ---------- */
-const SHEETS=["rsheet","vsheet","esheet","bsheet"];
+const SHEETS=["rsheet","vsheet","esheet","bsheet","lsheet"];
 const lock=on=>{document.body.style.overflow=on?"hidden":""};
 const closeTop=()=>{const o=SHEETS.find(id=>!$(id).hidden);if(!o)return;$(o).hidden=true;if(!SHEETS.some(id=>!$(id).hidden))lock(false)};
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeTop()});
@@ -1034,10 +1061,23 @@ function labels(){
   $("e-km").placeholder=top!==""?`naposledy ${fN(top)}`:"např. 84 500";
   const lastF=entries.filter(e=>e.vid===v.id&&e.kind==="fuel").sort((a,b)=>b.date.localeCompare(a.date))[0];
   $("e-unit").placeholder=lastF&&lastF.qty?fN(lastF.total/lastF.qty,2):"";
+  /* the station is required for fuel, but a home default only fits petrol and diesel */
+  const noStation=v.fuel==="elektro"||electric,st=$("e-station");
+  if(eKind==="fuel"&&!editE){if(noStation){if(st.value===HOME_STATION)st.value=""}else if(!st.value)st.value=HOME_STATION}
 }
 $("e-kind").addEventListener("click",e=>{const b=e.target.closest("[data-k]");if(b)setKind(b.dataset.k)});
 $("e-veh").onchange=()=>{if($("e-charge"))$("e-charge").checked=false;labels()};
 $("e-charge").onchange=labels;
+/* type 3321 and get 33,21; a comma typed by hand is kept as it is */
+["e-qty","e-unit"].forEach(id=>{const el=$(id);el.addEventListener("input",ev=>{
+  if(!el.value){delete el.dataset.manual;return}
+  if(ev.inputType==="insertText"&&(ev.data===","||ev.data===".")){el.dataset.manual="1";return}
+  if(el.dataset.manual)return;
+  const d=el.value.replace(/\D/g,"");
+  el.value=d.length>=3?d.slice(0,-2)+","+d.slice(-2):d;
+})});
+/* thousands in km, shown with a no-break space */
+$("e-km").addEventListener("input",()=>{const el=$("e-km"),d=el.value.replace(/\D/g,"");el.value=d?d.replace(/\B(?=(\d{3})+(?!\d))/g,"\u00a0"):""});
 /* any two of quantity, unit price and total give the third */
 ["e-qty","e-unit","e-total"].forEach(id=>$(id).addEventListener("input",()=>{
   touched=[id,...touched.filter(x=>x!==id)].slice(0,2);typed.add(id);if(touched.length<2)return;
@@ -1050,6 +1090,7 @@ $("e-charge").onchange=labels;
   if(calc==="e-qty"&&u&&t)$("e-qty").value=fN(t/u,2);
 }));
 function openEntry(id,vid){
+  if(id&&!entries.some(x=>x.id===id)){toast("Nabíjení se upravuje ve Sledování elektřiny.");return}
   if(sample&&!id){toast("Nejdřív přidej své vozidlo. Ukázková data pak zmizí.");openVehicle(null);return}
   const e=id?entries.find(x=>x.id===id):null;
   if(!e&&!activeV().length){toast("Není žádné vozidlo v provozu.");return}
@@ -1062,9 +1103,9 @@ function openEntry(id,vid){
   $("e-title").textContent=e?"Upravit záznam":"Nový záznam";
   setKind(e?e.kind:"fuel");
   $("e-charge").checked=!!(e&&e.energyType==="electric");$("e-kind").hidden=!!e;
-  $("e-date").value=e?e.date:todayIso;$("e-km").value=e&&e.km?e.km:"";
+  $("e-date").value=e?e.date:todayIso;$("e-km").value=e&&e.km?fN(e.km):"";
   $("e-qty").value=e&&e.kind==="fuel"?fN(e.qty,2):"";$("e-unit").value=e&&e.kind==="fuel"&&e.qty?fN(e.total/e.qty,2):"";$("e-total").value=e&&e.kind==="fuel"?fN(e.total,2):"";
-  $("e-full").checked=e&&e.kind==="fuel"?e.full:true;$("e-missed").checked=e&&e.kind==="fuel"?e.missed:false;$("e-station").value=e&&e.kind==="fuel"?e.station:"";
+  $("e-full").checked=e&&e.kind==="fuel"?e.full:false;$("e-missed").checked=e&&e.kind==="fuel"?e.missed:false;$("e-station").value=e&&e.kind==="fuel"?e.station:"";
   $("e-cat").value=e&&e.kind==="cost"?e.cat:"servis";$("e-amount").value=e&&e.kind==="cost"?e.amount:"";$("e-what").value=e&&e.kind==="cost"?e.what:"";
   $("e-note").value=e?e.note:"";$("e-del").hidden=!e;$("e-msg").hidden=true;
   $("e-stations").innerHTML=[...new Set(entries.filter(x=>x.kind==="fuel"&&x.station).map(x=>x.station))].slice(0,30).map(s=>`<option value="${esc(s)}">`).join("");
@@ -1085,6 +1126,7 @@ $("eform").onsubmit=async ev=>{
     if(!q||Number.isNaN(q))return eErr("Doplň natankované množství.");
     const total=t&&!Number.isNaN(t)?t:(u&&!Number.isNaN(u)?+(q*u).toFixed(2):null);
     if(!total)return eErr("Doplň cenu celkem nebo cenu za jednotku.");
+    const vv=vById(vid);if(vv.fuel!=="elektro"&&!$("e-charge").checked&&!$("e-station").value.trim())return eErr("Doplň pumpu.");
     rec={kind:"fuel",energyType:$("e-charge").checked?"electric":"fuel",vid,date,km,qty:q,total,full:$("e-full").checked,missed:$("e-missed").checked,station:$("e-station").value.trim(),note:$("e-note").value.trim()};
   }else{
     const a=num($("e-amount").value);if(!a||Number.isNaN(a))return eErr("Doplň částku.");
@@ -1095,7 +1137,8 @@ $("eform").onsubmit=async ev=>{
     const same=entries.filter(e=>e.vid===vid&&e.km>0&&e.id!==editE);
     const before=same.filter(e=>e.date<=date).reduce((m,e)=>Math.max(m,e.km),+vById(vid).startKm||0),after=same.filter(e=>e.date>date).reduce((m,e)=>Math.min(m,e.km),Infinity);
     const key=`${vid}|${date}|${rec.km}`;
-    if((rec.km<before||rec.km>after)&&kmWarned!==key){kmWarned=key;return eErr(`Stav km nesedí na okolní záznamy (${rec.km<before?`dřív ${fN(before)} km`:`později ${fN(after)} km`}). Když je správně, klepni znovu na Uložit.`,true)}
+    const gap=before>0?rec.km-before:null,jump=eKind==="fuel"&&gap!==null&&(gap<KM_MIN||gap>KM_MAX),badOrder=rec.km<before||rec.km>after;
+    if((badOrder||jump)&&kmWarned!==key){kmWarned=key;return eErr(badOrder?`Stav km nesedí na okolní záznamy (${rec.km<before?`dřív ${fN(before)} km`:`později ${fN(after)} km`}). Když je správně, klepni znovu na Uložit.`:`Od předchozího zápisu (${fN(before)} km) je to ${fN(gap)} km, mimo rozsah ${KM_MIN} až ${KM_MAX} km. Je to správně? Když ano, klepni znovu na Uložit.`,true)}
   }
   if(editE){const i=entries.findIndex(e=>e.id===editE);entries[i]={id:editE,...rec}}else entries.push({id:uid(),...rec});
   if(await persist()){
@@ -1162,22 +1205,119 @@ $("b-csv").onclick=()=>{
   const q=s=>`"${String(s??"").replace(/"/g,'""')}"`,dec=n=>n===""||n==null?"":String(n).replace(".",",");
   const segs={};makeCtx(vehicles,entries).forEach(c=>c.segs.forEach(s=>segs[s.id]=s));
   const rows=[["Datum","Vozidlo","SPZ","Druh","Kategorie","Popis","Stav km","Množství","Jednotka","Cena za jednotku","Částka Kč","Plná nádrž","Spotřeba na 100 km","Poznámka"]];
-  [...entries].sort((a,b)=>a.date.localeCompare(b.date)).forEach(e=>{const v=vById(e.vid),f=e.kind==="fuel";
+  [...entries,...assignedCharges()].sort((a,b)=>a.date.localeCompare(b.date)).forEach(e=>{const v=vById(e.vid),f=e.kind==="fuel";
     rows.push([e.date,v.name,v.plate,f?(e.energyType==="electric"?"Nabíjení":"Tankování"):"Náklad",f?"Palivo":catName(e.cat),f?e.station:e.what,e.km||"",f?dec(e.qty):"",f?(e.energyType==="electric"?"kWh":unitOf(v)):"",f&&e.qty?dec((e.total/e.qty).toFixed(2)):"",dec(f?e.total:e.amount),f?(e.full?"ano":"ne"):"",segs[e.id]?dec(segs[e.id].val.toFixed(2)):"",e.note])});
   saveFile(`automobil-zaznamy-${todayIso}.csv`,"text/csv","﻿"+rows.map(r=>r.map(q).join(";")).join("\r\n"));
 };
 
+/* ---------- Sledování elektřiny: read-only charging import ---------- */
+const LINK_KEY="automobil-link-v1",CHARGE_KEY="automobil-charges-v1";
+let lastSync=0;
+const tfetch=(url,opt={})=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),15000);return fetch(url,{...opt,signal:c.signal}).finally(()=>clearTimeout(t))};
+function authMessage(code){
+  const m={EMAIL_NOT_FOUND:"Účet s tímto e-mailem nebyl nalezen.",INVALID_PASSWORD:"Heslo nesedí.",INVALID_LOGIN_CREDENTIALS:"E-mail nebo heslo nesedí.",USER_DISABLED:"Účet je zablokovaný.",TOO_MANY_ATTEMPTS_TRY_LATER:"Příliš mnoho pokusů. Zkus to později.",INVALID_EMAIL:"E-mail nemá správný tvar.",API_KEY_NOT_VALID:"Web API klíč nesedí."};
+  return m[code]||`Přihlášení se nepovedlo (${code||"neznámá chyba"}).`;
+}
+async function signIn(apiKey,email,password){
+  const r=await tfetch(`https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=${encodeURIComponent(apiKey)}`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email,password,returnSecureToken:true})});
+  const j=await r.json().catch(()=>({}));
+  if(!r.ok||!j.idToken)throw new Error(authMessage(String(j.error?.message||"").split(" ")[0]));
+  return {idToken:j.idToken,refresh:j.refreshToken,exp:Date.now()+(+j.expiresIn||3600)*1000,uid:j.localId};
+}
+async function freshToken(link){
+  if(link.idToken&&link.exp>Date.now()+60e3)return link.idToken;
+  const r=await tfetch(`https://securetoken.googleapis.com/v1/token?key=${encodeURIComponent(link.apiKey)}`,{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:"grant_type=refresh_token&refresh_token="+encodeURIComponent(link.refresh||"")});
+  const j=await r.json().catch(()=>({}));
+  if(!r.ok||!j.id_token)throw new Error("Přihlášení vypršelo. Zadej heslo znovu.");
+  link.idToken=j.id_token;link.exp=Date.now()+(+j.expires_in||3600)*1000;link.refresh=j.refresh_token||link.refresh;
+  return link.idToken;
+}
+async function fetchCharges(link){
+  const tok=await freshToken(link);
+  const r=await tfetch(`${link.url}/users/${encodeURIComponent(link.uid)}/chargeReadings.json?auth=${encodeURIComponent(tok)}`);
+  if(r.status===401||r.status===403)throw new Error("Databáze nepustila přístup. Zkontroluj pravidla ve Sledování elektřiny.");
+  if(!r.ok)throw new Error(`Nabíjení nejde načíst (HTTP ${r.status}).`);
+  const j=await r.json();
+  const list=Array.isArray(j)?j:j&&typeof j==="object"?Object.values(j):[];
+  return list.filter(x=>x&&!x._deleted&&typeof x.date==="string"&&isDate(x.date.slice(0,10)))
+    .map(x=>({key:x.date.replace(/\W/g,"_"),date:x.date.slice(0,10),kwh:Number(x.kwh),price:Number(x.price)||0}))
+    .filter(c=>Number.isFinite(c.kwh)&&c.kwh>0&&c.kwh<=1000)
+    .sort((a,b)=>a.date.localeCompare(b.date));
+}
+const linkForStore=l=>({url:l.url,apiKey:l.apiKey,refresh:l.refresh,uid:l.uid,email:l.email||"",vid:l.vid,from:l.from});
+/* charges of the linked hybrid, shown as fuel-like rows that cannot be edited here */
+function assignedCharges(){
+  if(!chargeLink||!charges.length)return [];
+  const v=vById(chargeLink.vid);if(!v)return [];
+  const end=v.retired?v.retired.date:"9999-12-31";
+  return charges.filter(c=>c.date>=chargeLink.from&&c.date<=end).map(c=>({id:"ch-"+c.key,vid:v.id,kind:"fuel",energyType:"electric",date:c.date,km:0,qty:c.kwh,total:Math.round(c.kwh*c.price*100)/100,full:true,missed:false,station:"",note:"Sledování elektřiny"}));
+}
+async function syncCharges(){
+  if(!chargeLink)return;
+  try{
+    charges=await fetchCharges(chargeLink);lastSync=Date.now();
+    await Store.set(CHARGE_KEY,charges);await Store.set(LINK_KEY,linkForStore(chargeLink));
+  }catch(e){toast(e instanceof TypeError||e.name==="AbortError"?"Nabíjení se nepodařilo načíst, není spojení.":e.message)}
+  render();
+}
+function lMsg(t,warn){const m=$("l-msg");m.textContent=t;m.classList.toggle("warnm",!!warn);m.hidden=false;m.scrollIntoView({block:"nearest"})}
+function openLink(){
+  const hyb=vehicles.filter(v=>v.fuel==="hybrid");
+  if(!hyb.length){toast("Nejdřív přidej hybridní vozidlo.");return}
+  $("bsheet").hidden=true;
+  $("l-url").value=chargeLink?.url||"";$("l-key").value=chargeLink?.apiKey||"";$("l-email").value=chargeLink?.email||"";$("l-pass").value="";
+  $("l-veh").innerHTML=hyb.map(v=>`<option value="${esc(v.id)}">${esc(v.name)}${v.plate?" · "+esc(v.plate):""}</option>`).join("");
+  $("l-veh").value=chargeLink&&hyb.some(v=>v.id===chargeLink.vid)?chargeLink.vid:hyb[0].id;
+  $("l-from").value=chargeLink?.from||"";
+  $("l-now").hidden=!chargeLink;$("l-off").hidden=!chargeLink;$("l-msg").hidden=true;
+  $("lsheet").hidden=false;lock(true);
+}
+$("b-link").onclick=openLink;
+$("l-cancel").onclick=closeTop;
+$("l-now").onclick=()=>$("lform").requestSubmit();
+$("lform").onsubmit=async ev=>{
+  ev.preventDefault();
+  const url=$("l-url").value.trim().replace(/\/+$/,""),apiKey=$("l-key").value.trim(),email=$("l-email").value.trim(),password=$("l-pass").value,vid=$("l-veh").value,from=$("l-from").value;
+  if(!/^https:\/\/[^\s/]+\.(firebasedatabase\.app|firebaseio\.com)$/.test(url))return lMsg("Zadej Firebase Database URL, třeba https://projekt-default-rtdb.europe-west1.firebasedatabase.app",true);
+  if(!/^AIza[\w-]{20,}$/.test(apiKey))return lMsg("Web API klíč začíná na AIza.",true);
+  if(!vById(vid))return lMsg("Vyber hybridní vozidlo.",true);
+  if(!isDate(from))return lMsg("Vyber datum, od kterého se nabíjení počítá.",true);
+  if(!password&&!(chargeLink&&chargeLink.refresh))return lMsg("Zadej e-mail a heslo ke Sledování elektřiny.",true);
+  if(password&&!email)return lMsg("Zadej e-mail ke Sledování elektřiny.",true);
+  const btn=$("l-go");btn.disabled=true;lMsg("Načítám…");
+  try{
+    const link=password?{url,apiKey,email,...(await signIn(apiKey,email,password))}:{...chargeLink,url,apiKey};
+    link.vid=vid;link.from=from;
+    charges=await fetchCharges(link);lastSync=Date.now();
+    chargeLink=link;
+    await Store.set(CHARGE_KEY,charges);await Store.set(LINK_KEY,linkForStore(link));
+    $("l-pass").value="";$("l-now").hidden=false;$("l-off").hidden=false;
+    const mine=assignedCharges(),kwh=mine.reduce((s,e)=>s+e.qty,0),cost=mine.reduce((s,e)=>s+e.total,0);
+    lMsg(`Načteno: ${mine.length} nabíjení, ${fN(kwh,1)} kWh, ${kc0(cost)}. Porovnej to se Sledováním elektřiny.`);
+    render();
+  }catch(e){lMsg(e instanceof TypeError||e.name==="AbortError"?"Nepodařilo se spojit se serverem. Zkontroluj připojení.":e.message,true)}
+  finally{btn.disabled=false}
+};
+$("l-off").onclick=async()=>{
+  const b=$("l-off");if(!armed(b,"Odpojit","Klepni znovu, nabíjení zmizí z přehledu"))return;
+  chargeLink=null;charges=[];await Store.set(LINK_KEY,null);await Store.set(CHARGE_KEY,[]);
+  $("l-now").hidden=true;$("l-off").hidden=true;lMsg("Nabíjení je odpojené a zmizelo z přehledu.");render();
+};
+
 /* ---------- start ---------- */
-document.addEventListener("visibilitychange",()=>{if(!document.hidden){const b=todayIso;setToday();if(b!==todayIso)render()}});
+document.addEventListener("visibilitychange",()=>{if(!document.hidden){const b=todayIso;setToday();if(b!==todayIso)render();if(chargeLink&&Date.now()-lastSync>15*60e3)syncCharges()}});
 (async()=>{
   const d=await Store.get(KEY);
   if(d&&Array.isArray(d.vehicles)&&d.vehicles.length){
     const s=sanitize(d);vehicles=s.vehicles;entries=s.entries;meta={lastBackup:d.meta&&isDate(d.meta.lastBackup)?d.meta.lastBackup:null};
     photos=(await Store.get(PKEY))||{};
   }else{const s=buildSample();vehicles=s.vehicles;entries=s.entries;sample=true}
+  chargeLink=(await Store.get(LINK_KEY))||null;
+  charges=(await Store.get(CHARGE_KEY))||[];
   services=(await Store.get("automobil-services-v1"))||[];
   documents=(await Store.get("automobil-documents-v1"))||[];
   render();
+  if(chargeLink)syncCharges();
 })();
 </script>
 <script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
