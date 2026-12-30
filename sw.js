@@ -1,6 +1,6 @@
 /* Page: network first, always revalidated past the GitHub Pages 10 min cache, with a 4 s limit.
    Everything else: from the cache, refreshed in the background. Data in IndexedDB is never touched. */
-const CACHE="automobil-v3";
+const CACHE="automobil-v6";
 const FILES=["./","manifest.webmanifest","icon-192.png","icon-512.png","icon-maskable-512.png","apple-touch-icon.png","favicon-32.png","favicon.ico"];
 self.addEventListener("install",e=>{self.skipWaiting();e.waitUntil(caches.open(CACHE).then(c=>Promise.allSettled(FILES.map(x=>c.add(x)))))});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==CACHE&&x.startsWith("automobil-")).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});

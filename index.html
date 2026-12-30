@@ -1,22 +1,42 @@
 <!doctype html>
-<html lang="cs">
+<html lang="cs" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0b6e63" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#111719" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#080d16">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Automobil">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAlCElEQVR42u1dd5wb1bU+946kVdvVentxL+tewPa6GxsTF2xTggu2A0mAACHkEUzIg/ySBw8SerUhgCE/EwjN4NDjgm1wwTbPZde9r9fe4u29aSXNfX9ImrlTNdrVSCKe+wfsbyxd3Tn33G+++e6556DUDWsRQkAIACKEIIQIIQiA+tt/HQgB9esQ7Cd4CcD/eUAEgp8HIBDsR3w98Lf/3xEgQlgIdBT4RX/P1K9zo/X/uOJ1/6j81wECg6D6VO6HJYErgb/56/7bCP4d7IdltdlT/rr/dkX29NuZt6fSvCjYmbIngeDNB+498Dcr/G6gZxywjv/7/rsFAAD+cxC0WmB4gfkjQACAM3XAJ4SXAvcJBEGgZ/8vBe4z0DMJThY9ev6uAvNKdYcCow1c58xI2z0wkMCgeA8Qjg1xX+buEbh+AjPE9wwoONrghAA/o4F75zxDzZ4B/5OxJ4jt6Z/X4Jj5foAeM5GzJzcVlD2DfXD2DPQT8AzgVikCQgBzfgSAgjdIgFrHwrUOQPUCgZnm/TE4+cBZMDjr/n/kLR68Twj2ya1j3nuo6UVAj40IxszbmlpVQICfG37ORO7Je0xgFQLhV2fw7hCixoa4EYrHRo1Q3Z6IWuu8PUHOntSMivrhjR3AFc6eCIBbjYjzBqCHSI2NQnfOnsGxYRkfR+qYAfy6BGpdymAGArGPU6gl8HHE3TllKA5XlTEDiAJmcCP0r2wxZtBjRoLRUmgPipgRuGugli1/QdWeNGYgdczgx6ZsT2qE0rvmfEuIGf7uUHD4svb0jwoLZ5rQfqSAGRBc9xQQB31Z5OO8h8rwDB4zgvgJ1Bri158CZtDPWhozAk7FY6YQMwiNGTQ8Ac0SQMQ/OMwAbkXyi1cwBzKYIfA5yp5EHTOkGMxfp+cl+EQAIZYjfr7ET2rhapTDDP/YcHDdhMEzNPg4hWy8Z/D8Q4oZ0eAZiOIZwvWnwDNAjmdASJ5B5DADwrBnLHkGBBAOEUIwAV14Bkh4BqL4h9B7IsUzIATPIDKYET7PgJA8A8lgBgKIJc8gmnkG9Wz1I0cc8QzoBs/gMYMesyrPgB81z0CaeQYS8wyQtydQ9qQ4RwiegeR4BkSeZ0C3eAaN8wBd4hkk0jwD6cczSNd5Bkgxg/YBvw9hQ88w9AwQYUbQntjQMww9g+YZNAZjQ88w9AyaZ9AYjA09w9AziJChc/bEhp5h6BlK9sSGnmHoGaJ3Pe4pjw09w9AzRJjBzTU29AxDz5A8NwP2xIaeYegZSrwNG3qGoWeAIIoPuDWDDT3D0DMonkHosWFDzzD0DCV7YkPPMPQMGXsiP3IYesZlr2fQPIN+amNDzzD0DBozEDVmbOgZhp5BiLw9saFnGHqGkj2xoWcYegYR2JPnbdjQMww9g+sHhGPDhp5h6BmCpw//Nho8t2LoGZeznsHNi8ie2NAzDD2DykUgsCc29AxDz5COzX8FG3qGoWfQPIPnEigQCWboGZe1niGdlyByGHrGZa9nCLE8YGf/iTdDz7jc9QzanvTYsKFnGHoGzTP4yMDAuRVDz7i89QwQjJnHORP/rA2sSHFuPzprneR5JpvbD9HvDiFz/gn1jFC5/WgcEub2o7MGSt/sRT3YGVNSQkJfszuD8STj9hTsdkFHD9zOEF8bmNtYpo01txKmiWVK3aZ9HcktnZ0Bo3K5/YDK7QdKORdBwRqCJwiAxqyNinbWeNchcy6K5sV0megZKQkJI23usZb6YbhmIKrqzZb3IE0gatw94oAABACQAO4kSzHOPUmyD3szd7ennGo31XV0/CfpGRI+EGQqKevX/KfmA01gTMMTE5bYzl8FJ/qxpVbihki0KpR6AA/b6eu/pSXlfGODx8fqnQ9UF3sq25mzJ0pZvwZAstioNzSKMdEAInOd4hkg99QAGTWXehHkrnMaEQCtN/BRJjLf5ZPiAgDkOJxLHBXz8bFxvqOgW2sF6yE8ZHPnwI8aMspbW4I2JCJ7cgRDjE8AUnsS6s2ZCPqhvErFnnLXxfak5oWyrczMBpFDL54hf12VZ6hm+lXlGQzAAlfbcmvRZPaIk7RCtFoDJG5DV77V2H9vA+tjWeW7RsJYXZ7BdJtndAHLZezMzzVLACGUun4NUfVlTZhBv++IPEAOG0DDLxK5nWHJdwP/s2BmoavjYfO2AWwpxKixBBXivHfbhv+zOrHTxyqhmhY7K2IG/XkNGAxinULcs/LM+jnHJ2vinmcAQqDEM4AlM3owDyXsyfcdgfho56DnyqbZO2o97I+MZwTszPE2lPLJmm5hRhd4BhK/8neJZwAA9LUxT7oOz/XugThrZZC5En69v6K8pq0tZjxDUJtAZE+VGedHi3+k8RkJDHNbeucW57o49AwAyIXKKaZzM3r1yc/OTcBMnMRnQNDOSLwHTkCsKQMAmH6MekamzfFs8uGFnu+6M38dyHIR5bRCQhsxtRFTC2tuZE0AkIw9TuxxgseBPKnQlEOqutb/QLb4EDOkd2JSlsOxt6ysqq01bvUMqgoKofYfwAQ/Nj1jfgr7pOnjXp5LXZiwatTjiC97V2fG7o60Qndyh9cbsr5JCuObZK8ba6mbaK0ejcsc0KHxt+zQ4e/BgvH0Xr2PVFeeqq2LTz1DqA/x9jf9iOIzTAieyij5uW+rifWF5RPFkLnJm/dea+/DbRbgn+xeLfsmdV7mq6a0ryENSB4AmZrYOt9RNdVSOhSVmEBtGGdQX6CUo5HpGWk2+w/lZV4fG6v4DAFmKO5D8TuOJuHGe/zqGRaMP0nbO9V3WLtPlEOPTzuHvNfS87jbScXDUjWRgMIMTfsmaFezc2eTA6H+GSbvH1JPL7cetkOn9KfrIakQhlB0ERFCsp3OmX367rhwocPrjSs9Q4wZwU+ilI/fiH89w86YP0/9dpzvpFZVijj+0jLmrdY8Ya5ESnWQlS/lFBSJWiAYYTJ235d84m7XKdpFOsDyIvPzswHkEN91q6fz2wsXOjye+NEzZK8TAihl3etxrmekmclnyd8OZ4u0uIUHTK91jHm6cWgra1JSHiNeR82FOh5MO3u1sw4j5iga+B3ObwcrcM8OCc9o9Xh2XLjQ0tkZJ3qG3/7U3xxyrHsjnvWMdMb3dcqWQWyJFs/YxA69t2Z0DWsnwZ4QjwsqmCFznVDMg1qFIfZNhqSkjkjLAOkmCq1nAAGAVo/3u+LzbR5vPOgZMpgR0DniWM+wYvgyZasWz2gF610ts5dWTaxh7TE8b3KytnZz8bk2r0cQzU95BnfdYTZN693bwjDxoGcIZ5yfOsa2ZKFClCXi49Hl3k0oX5ZFHcF1JDhRJ+UZiAhcHQABA/iD9IPj2dA84xDqN7dmzp6OHlQcKDc0JNjdAKDfIKhzftT7FFBqgXCEQsxAsvsmbp/vQmNDut1mN5sFekawZ86eVsaUbreXNDezLCscVCg9g7InAZDaU5lnICGk8FFhQNmNMxuOz/MmCOCJjJJZvgPqbtEJ5pfYn8yomFnmtcTPeZNOH/vdxYvFjY2C8yYgWJf+/6babJNze2LJybxunjeh40CV42qpu+afD1SsPwBjX7xAETOINsyQcGn592+hj3O/KMUMIOQXaR0Pk0+Rqme0gfUX7Tf9vS6VQ2wBZlArXw4zgggBVByoHGZQg5KLGZMgJddneXOz2+vNcDgwwiLMoCVoh8VixkxFa0tIzFC0p0x8BhI9DRQwg8hhBh9Xi+PwvMl4J/sEfILFkypozWC7vvH6TU22eD5vcq6+fsfFi26fV4QZQP8NMCglJdfpjOB5E808A0l5Bn3mj7EtXhAez6CfuDLv31KegbTzDCCQaYLPE7/oAc0qnlEHidfWzT/c6RSeN9GFZ8jdnTQ+g7prBEDgZyNGrvvpTXddOZZB6MNjR7MTnQkmRoQZdMtyOksaGz2EyGKw+LyJPM9AEeEZ9Lww1kXzNeoZ1HkTJHs+gn//pp5/4uh2RPWPKJ6BAAjBCP0jvWAke07FM2qRa07dgtMeu1LENlBqDZVfldMbQEEDBYRkzu9oOG/Cn8f3//3gxMnPXD0r0ZKQbLVO790HAK07cby3y2VCGChFINAnEADEIJTmcBQ3NMjbk54X2p4qPANRvBDxmMHrGfyMSJVZxNd4i5/zJtcnd17tO6i2lQqWxU0Lz3mscXve5N5x4/88dRo95ltGjWp2d+4uKWWpyEvqgGbAnj2s1rzU1IicNwFK+ZDutQbXNsXZ6fM71Jk/HD/5M2wMfsy8WcUzCMDvO+YVtFniNn/GXVdc+cSMq8WBP81NCKC6tbWwslKCGQI9Y1haus1ijr6eQURaC1fLPn7Om/wp9WJPtkLFOd4lk99rTI3b/Bm3jR79zKxrpMN+cMsW/17rubq68w31UszgVhqD0eiMTP3iM5DMmT8Bz+CRMlCpKT7yZ+RZ0W3sNhXPKIR+v6saHLf5MxYPHfriNbNFY/ay7M3r1+8rK+Pm9WD5peq2VsVzwoT0TErKsNujrGcI8ycQQS37eMif8VdXgVVu7ztINczLqiezfJRUfOXPuCFv8JprF/ArBwAAfCy74tNP/33uDG1PguD7iyWtnR5F3gZkdHa2TvEZWngGbU8cD/kzhtvQTF+BCmw83Z5/yWeJTz1j3oABaxdch4WewRLyyy++2HD2jHTfxMuy+8rK5PUMIAAoKcGS5XRGU88AeXsiHA/5M+5POs0Aq+QZpZDycuPA+MyfcU3ffv+8/kYGYwFxJuTOr7767PRJpTjQmvb2S83N4vwZwT1bBDAkLU1L/oxI8QwZe/qVhZjnz8i1Web69qnAxm8apxFg4jB/xqy+/T688acmoWcAwL0bN6w7fkw9f8bRykpC2xMEldTSHPYUu00zzwBZngGaeYaMPQW17GOXP+PuxPMOaFfyjG/I8B3tqXGoZ1zVq8+HN/7UwjCiAd+/edO7Rw6HtGdjh7ukqZFb2dyYOT1jUEpK1PQMJQzGsc0HygAshR9UhI3HGobHoZ4xMTf345sWST3joa1b/15QoDE+43BFBQuECDGD+0hOYqKZYaKjZ1CYgeiYThzb/BnXuxrTSb2Sc+xhBxxxO+JNzxiXlf3poiVWk0k02r/u2vm3A/u0nzfp8PrO1dZRubUEu/kMwjmJzujoGTTPoLd/cGzzgV5nvajCNp5pHBxvesbojMwvliy1m82iof5t/76nv/8+3HygJ2pqvCydp4vek4I+ruTo6BlcPyJ0xzHMB2rFzBRyRvE4Mknf7s6MKz1jeFr6l0tvdlosUs94aNvWLpw36fR6Sxsbxfv4QUfKcDisDBMFPUMQIkvZE8cwH+h0Z3ua8jPlffewuNIzBqWkfL10mSshQTTOvxcUPLR1a5fzgZY3N1NwQO/ZEoRQVqIzCnqGcInw9sQxzAc6P6FY5ZnyfnNO/OgZ/ZOTN968PMVmE2/3HD58/zebupMPtLKllWVBOM7gygaS5nBEQc8QhpnwGIxjmA90OlaM2zgFuRVea5zoGf2SkzctW55mt4sGue74sd9s+Hc384F6WV9tW5sgmgT4SOw0uz0KegbNM2gMxrHKB5pqhr5suZJzbO7sFyc8o0+Sa9Oy5ZkOp2iEn506+auvvoxIPtBLzU3UOAVajtNiSWAYvfUMJXviWNU3mWRTy9n1bnOveNAzcpzOjXKe8e+zZ37x+ecQofMmFS2tPFKBWM9Ic9j11jNoexLKnjhW9U1GWRqVPKMenKc7rTHXMzLtjo3LVuQmJomGt6WoaMWn/yJ01bPu5c9o7Ojo8HoId9ZOyI1cCVa99QwQRtFyGIxjVd8kj6lVzqmVEX09g0FoaGr60NQ0E2YIIak228Zly/u4XKKxbb9wYen6T1gCka1vUtfWTiMlbc/EBIveeoYSBptiVd9kAKpROntw2pcWTZ7xy1Fj7hxz5aCUFDPGAOBh2aL6+mSrNdPhkHrGok/WeQmJeP6MDo9XkDWa4m12s1lvPUPOngiAmPTIBxoqAzdBCPUh1UrIcdKbCl3MnxFe3vE0m+2V2fPmDRhA/7oZ48GpqTJafmnpoo/XdbKsHvkz2rydkhPqgS84zJYAZrBhZJRHEvsI3quF9qT4mcCeppjUN0GETYIWJec45u0RBT0DAXy+aOmI9HQt5/f3l5ffsO5Dv2foUd+kw+OT1zMAEkyM3noGos/ICGq8xaK+STrjVZmJIo8tCnrG78ZP0OgZhRUVCz/8oMPr06++SbvHI9YzgH+DYRDWVc8Q1fnjsATHpL6Ji/GoHVvqxHrzjOFpGX+cPEWLZxCAP2z5ps3r1bW+SYfXI47PoMigmcG66hk0z6BVWhyTeq3JjGJQoBss7T6f3nrGz0aMkEZjyDYEMG/QIL3zZ7T7s7hwS5NDPX8+0ECxNb30DCp/tQCDcUzqtSYhj0p6UA/L6q1nSHUtlZbhcOidD7TT55NkzuePxlqwSVc9QzjXvPVwTOq1JmDFE/TNxBqF+Azpa6pKy3Q4opA/o83jkWIGtTeuo54hPiccHCGOSb3Wfe2JimyUTYvCvsm+8nLtznGksioK+UAb2tulmOH/s7mzU1c9A0nicwO17GNSr7Xaaz4OvWRn4tP2vlGIzzhcVRmGc1RVRrZeq2x8RmljsxgzAIBAVUtrp9cXkfgMLTwDKCzBsarXekfN5DawiqZhBztkbX1mFOIzNp8rCtQzCNVq29s3nj0X2XqtsvEZJQ0NZY1NolwaHta3r6RUbz1DyZ4o+e3VYdU3EdVRQ4I8nkrqqnw+0L4W9+vp+yfCGQBoAsdb7rGPVffvTj5QpTpqw1LTBvZIyU1MTLZauc+PysiYP3BQSOf4+szpw5VVQOeCoTVlEOZyoea1ye0ua2o6X1dfeKlCez7QIelpeWmpCWYTsFDe3HygtMzt8/ntHDI7cbfyq8pdRz3efkV7fRNQra8myTGKtOQDTULewQnt+9qdEcwH6v9/ttP50KTJN+QNSZbE9kWztXo8284VPbvz+wKa6KjmA01KsLR6Or0+ImNPmRyj4eZXDVwnwnmR2hMlr10d8X2T6Pq4TB21HlbrQ5Mm333FWIin9tXJU3d99kWT260l73hYGc3F+yaaqseFuA4IoR5rV2uso6bxOoX5euUdl/i4ANuvH5S3evZcV0zRQqmVNDYu/WDdkYpKjTmEQW1eVKrHKWIwkcmVqDgSrKueEf3zJn+aMvWdhdfHp2cAQC+Xa9sdv7xh6JCYxGco6RnB3RzxvKDktauhy75JXyd8BmcBZkQr77jDZH57wXWz+/WXTklbZ+eGY4dOVihqG4lW23/NnC391otbN2icdTPDjO87YGbeUI2ff37n949u2aaVt9E8g4CYBUeUZ9C8zQSR4hkQMp5Ax/iMfi7Xuht+mpciE4fx9p6dj3y5vra1RWWqsl3JMs7h6Xxy45dhAcOInJ6rlt6a37d/yE8+MG3KiMyMn3+8vsXdGbX4DMXrAv7Hv11jvfWMKJw3mdGr944Vt0o9o9XtXv73V+/98B/qnhHBdrS89JqXnly7e4eWD8/JG7TjzjsGpKRELT5D2Z5AhDE9/hnBEeUZMcif8dux4/910+IkCckoqqma+txjXxwugGiXHia//eidhz/7iBAS8sN56Wk77/7VjP79oxOfQdeqUuIZ9CMJRyQ+Iyb5MxIYZs3ca/8yfQaDxEnSNxw9NOWZx86Eo5FHtq3+9pvFb65u63SH/GSSNeGzW1fcO3liFOIzQGbvWvTOIsh+jCMSnxH9/BlZDuc3N69YMnSYdOE++tW/Fr+5utndATFtG48dnvnik+UN9SE/yWD01LzZby260YSRrvEZ9L4JlduZ2odC1G4l4s6txCXPUIrPyM/O2fWzW0dnZIqs3NDWtuDV55/75t9x8uJ6rLx0ynOPF5QUa/nw0tEjt/zqtlSHTb/4DC08I7h3jYAEqyb8iPSMFcNGbFiyLN0uDsg4UlYy6ZlHd5w5CfHUqpubrnnpqQ1HD2n58NieuXt+c/eorKwo6xkiDTO4thGOSHxGdHgGRvDszGv+NmeeNEfbB/v2XPX8X0vq6+JQ+HJ7vYvfXP3CFk2SSXZS4ra7br9hxDA94jO08Awq0xAxwY9Ez0hOsP5z4Q1Te8pEgRTVVBXVVD3wk3ldnr9Eq0160W62PDx3YaRcpN3TeexS2fDs3JCftJpN7y5b/ELOrkc2bY2OniHcV+fXLUp+a1Vc7ZuIPt8vyTU+O3dcdtZ1A/OynU64nFph+aVvzxYVlJYfLCsvrqsPaWcirhfTxd117j8mKp1Md+Mz1DBDc3yGBeOxmVnjc3Lys3Pys3My7A64XNuYnOwxOdn+v+va2gvKyg6WXjpQUlZQVlbW0KQBg+UwQ65mj1x8DEGAUPJbL0c2PqML+yY9E5352TkTsnPHZ+eMSs8wSyiF0UStqqW1oLTsYGn5gZKyAxfLqltbwt03UbnOx4kmv/lyTOIzxmflTMjKGZ+dPSmnZ4YkaY7RwmoVTc0HS8sPlpTtu1iyt7ikxe1W4BlEgWeIMcN/JegcUeEZ+Vk5CwYMnJidm5+dY8yofm33+Qtv793/3v7CLvAMSk0A5Frzkjae0S3MuGXoiJXj8vu5ko2Zix6cNLc8t2X7azv3hMUz6Oso+c2X9Y7PeOfahdcNGGTMVkzaJwVHfv7uR9p5Bs0FcVjnTbqwb/LktBmGZ8SwLbpi5FsrFkv3TYL6mEh1FNS/xbrum0zL6fnrMVcaMxTbtmzs6NsmjRftm/DatKBKLV2/kmBd4zNWjptgzE08tEfm/yTBZKL3TUSYgQDRXhI8K6tnfMbM3n2MiYmHluawzxo8kN434TCDrw1K7boFsgnqF59hN5mNWYmfNiOvvxaeQZ2NRVi/+AwzMoTOOGoD0lI18Aw+WoMAMYWhZ4S7bxKJWyKEHDx8bNO2XXv2FZRXVFbX1Pl8bHpaSk5WxrgxI+bOmj5h7GhGW46eKDefz7dnX8Hmb3ftLzxaXlFVXVPHMDg9LSUnK3Ny/hVzrp52xchhSBLgqF/LcbmoU2FIqHOwtObB5ZdCya+/pNN5k2RLwoW77+3O/WzatvPx5149fuqsymd65Wb/6YF7blo4B8fNjgzLsh9/vuGJF18vKbuk8rFhgwc+8off/mTGlOiM6vilyvFPrZLVM4CPICSCGNJI6RkycaDdwI69+wvnLbl92a/uV/cMACgpu3TXyj9Pm7/su+9/iAfP2LRt5/QFy3/9+0fUPQMAjp86u/T2++Ytub3gyPHojE0Lz6DjzbCucaBdu4fT54rvWvnnHw4c0v6VE6fP3f5ffwzrK3q0Hw4cuufBR0M6tOgrv/jNf58+VxyF4SnpGSBbLwb4urK6xIF24QbOFV+8dukdIZedtNU3NN54yz1Hjp+KlWf838HDN95yT31DY7hfLCm7NP/mO0rLK3RHDgU9AySYIajxplMcaLitqbll6e331dU3dO3mO9zu5XeujIKVpa3sUuXyO1d2uN1d+3ptXcPyO1c2NbfojBzyeoYUMwLVIXU9bxJue/TpVUXFJd2cpN/98S/Rd477Hn68yz7tb0dPnH706VU6I0donkHnfMO6njcJq508U/TOR5913wTbdu7dtXd/ND1jy/bd23bu7X4/73z02cXSch2RQ0HPkGIGBPNz6HjeJKz2jw//xbKKmY1nTZ/0xguPF27/4viejWtfeWrRdXNVunpt7QfRdI61769X+ddF1819+9WnT+zdWLj9izdeeHzW9Ekq78CvrX1fZ87BK+jSszD826wfGFx/e1Gn/Bl2k/nSvfdpH/eQCXOqa2UOntht1vfWvHDV5HzR9cIjJ3529wPlFVXSr5jNprP7tyY6oxGc3NzSOmDsLK9XJtV/TlbGP19/fsxIcdKO7bv/b8WdK9vaZQ5sZqSlnti7UQ9xrLC0fPLTr8jqGdTpJkHmO6zfudY2T2eVtnSOAPD9DwdkPQMAnv3fh6SeAQBjRg5d9dT/yNrR4/Fu/nZXdGDjy43bZD0DIfTKM49IPQMArpqc/+z/PiTbW1VN7f7Co3qMs6i6VgvPoPOrYl3zZ+wtL9U4dCWLDB8yaNlNC5S+dfW0ibNnTlXytug4x/7CI7LX586aPmOKYsTCspsWDBs8MJoj//7ceS08g87JjHXNn/Hgtq1Vba1ahl5ZXSN7Pf/KUepflF2aAFBZXRsd51D6ofFXjFT/4ugRQ8IyRXfa1pNnXt++F9QwA0BUcRIFqrzoVUetoqVlwttrPzl14kJTCGmoSsHEI4bmqX9xUP++YXUY8ab0QyOHDY75yDs83pMVVY99/c11r64NgRmi2g8IASEmveuo1XW03f71VyFPy+GL57ECxv5y+U3q8oC8XllXm/SXJ1SybPGnT7uXD5SpqWEURq7yYqIy8o9PnP7o93/uznmTkJlbNdalw9Gv14qCfA1ond9mk7XUkeOn1ReHol7utKnUN+l+XXhOLQCrJbyBhbo14rBpzJ8RbnyGFp6BqNoPWO96raK68MFcVSDOE5TqkrXUmaLijVsV868dOnpy++598iZ2JarXN0FKNZ7DzAdKXPIj3757X+GRE0oj3/ztrjNFxQrO4dSYP0NDHKgmPUNQL4aq/YCjWReeiygBsY8jNjedMPIBGXc/8D+y+3DVtXW3/Pr3sq+RAEByM9Xrm8jVhe9KvVY2W76KoNfrvfWeBxubmkFu2/nO+/8kP2yM2PRUjfkztMSBcl+jMYOrZKhSl474dY4o1DcR1QoBST4gzJhIdprSbtwVM67/6wuvlV0KJICrqa1/+Y1/jJq6QGmPjSQ5wWlXr28iVxcehVFHjdOHnA5WQW0rLa8YMmHOa2vfr6mt57Z+Hn161aQ5i5X22EhaCsJIJU9XuHGgWvQMql4MotgVINcrz0uE0TDyZ6hmOVbU4ORjkC5WmDaGUK5ysjIcdrsSIPOrdsJoMqS/9AygljzuRDnvuMw5Yf/1s8Xmg0dDvpu0trXJ6rl065w4jmSmd+VcqwC/kbr9Bdep/DDCDB8ER7xeqzLPkMcM/vnVK4vtmaFuu/KKqpCewSYlksF95XgGyPKM7tdrZfv1YpNCJJY5U1Qc0jN86alBz+gOz0Dh6hmiGlPcOw6OIc8gIKh/BgjYaeOIrVs57QnDsNPHAsJyPAPkeEYE6rUizHjHjyHdi3NmLWbPmBGR4hlh6Rky9W8RIv54jgjyDBIOzxA8F/0DdNp9V08g3QgV9k25kqQmh8MzIlSvNSXZO3Zk130aIe+EK5HdFgueIVf/lqorG0U9I6gWINn3b0IgJ4PNH9FFzxgxiPTL1UnPCJkPlPTO9Q7s27WRe0YOJSk9YqVnICQ/10zCvNmUBirMXwlIs57Bn5MD8ZkIqmeJBifkAcH8lhmpbHYGKqtEHq/WlWc2+a6ZSPL6CXgGonJmIh4zAiNBVP48hKTnd3g9A/HzBNR1cT4SAJKV4UtKxBXVSDkwRTzyBItn6gSSnSHlGSL7C8+biHJLUrlKhfak31oJdReKyi9VM5uxzptDqCy4Qt4rW99E+jeHGbyuKuQZnPv6V6q4LqtMrstEOxnUl/hYVFuPSAhAZgf19V2VDynJAjaO+AgTui4fr2fwSCY5Jyz4EqIf1IK7Bkof4lpiordPLnJ7UGOTelAGwdg3oJ933Chw2KW2pVYjSHgGr9+I4zMEd83XrFTXMyS7CsHOklY917U6asK3o/B60K7zQ0sbKirFJZdQVR0dlUoASGoy6ZXF9uuJXIk67Zt0q45aSzO+WIErK1FdIx10QgDYlB5sVrqvZw6y22K0b6I0LwJrINeq56KtZyi/Z4t7pg9XsCxp68DtbkJYZLOyNitmsIY3+0jqGSHrqMnmAwUfC+526HAjwGyCBawJCOOu5+nSQc+QYob/8yYKW8Ku18o980By3lKLb9LPRQj1XASMsNNOHDbuLUtmxSvXa0XBjoQ1qbpdr1XL3jWDkN1BbHb/47YL+UBVzrUqY4ZKhkjQiKA4JnpGeHXh6fdvul6y4r6JXnpGNPOOR1PPEMIKb08cGz1D+jTR+P5Ncekw900ipGfoWd8kVnoGUPsptD1xzPQMJR+nYkqU68LrGJ8Rw/omsdIzQG7MXI23yMdnIGFuMXE8gRxmBJ4yQBeLoqsyQHTiM2JY30Tv+AxhlQseg0EGgyFYqSkOeQYoPBf1j8+IYX0TveMzpPYUYIbonYUA1ik+IxTPCPVcBOlzkUQpPoOvb/cfwDOQDGbQ2jRtT36OAiPEoJlngJhnECnPAK08gwj2dCgtT5lnoIjzjFjVaw03H2g3eAYR2FMJM6T25Gq86RWfoc4zQOa5GCbP0Cs+Q+96rbGKz1DEDIpn8OqL/9yKoWdc5noGzTNonMOGnmHoGfQI6XdGbOgZhp4heU4F7h0beoahZ9A8g7YnNvQMQ88QYIbglL2hZ1z2eoYQy3kMxoaeYegZIOB/PAZjQ88w9AzhT/H2xIaeYegZ/FNCaE9s6BmGniH3rhfUOQw94zLXM0TvelykIzb0DEPPEGEGd9fY0DMMPUNoTx4FsKFnGHoGzTOIoMaboWdc9noGzTNoe2JDzzD0DJpnUM8HhA09w9AzaAYDFJZgQ88w9Aw5DPbXsjf0jMtez5CzJ6VzGHrG5axn0DyD9ids6BmGnkHzDP6kOFC17A0947LVM0Ay5mCNN0PPuOz1DCHc8Pb8f9Xee9PjHOfGAAAAAElFTkSuQmCC">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" href="favicon-32.png" type="image/png">
 <style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0}img{max-width:100%}
 /* AUTOMOBIL 2.0 */
 .home-hero{position:relative;overflow:hidden;border-radius:18px;background:linear-gradient(135deg,#102b2b,#0b6e63);color:#f4fffc;padding:18px;display:flex;flex-direction:column;gap:12px;box-shadow:0 8px 24px rgba(8,50,45,.13)}.home-hero:after{content:"";position:absolute;width:190px;height:190px;border:1px solid rgba(255,255,255,.12);border-radius:50%;right:-72px;top:-82px;box-shadow:0 0 0 24px rgba(255,255,255,.035),0 0 0 48px rgba(255,255,255,.025)}.home-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;position:relative;z-index:1}.home-kicker{font:500 .68rem var(--mono);letter-spacing:.11em;text-transform:uppercase;color:#b8e4da}.home-car{font:700 1.45rem var(--display);line-height:1.15;margin-top:3px}.home-plate{font-size:.78rem;color:#c5ded9;margin-top:3px}.home-odo{font:600 clamp(2rem,8vw,2.7rem) var(--mono);letter-spacing:-.06em;line-height:1.1;font-variant-numeric:tabular-nums;position:relative;z-index:1}.home-odo small{font:500 .75rem var(--body);letter-spacing:0;color:#b8e4da;margin-left:5px}.home-foot{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:.78rem;color:#d0e7e2;position:relative;z-index:1}.home-head{display:flex;justify-content:space-between;align-items:center;gap:10px}.home-head h2{font:700 1.13rem var(--display);margin:0}.home-head span{font-size:.78rem;color:var(--muted)}.home-kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.home-kpi{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:13px;min-width:0;display:flex;flex-direction:column;gap:4px}.home-kpi .ki{font-size:1.05rem}.home-kpi b{font:700 1.28rem var(--display);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.home-kpi small{font-size:.75rem;color:var(--muted)}.home-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.home-action{border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--fg);padding:12px;display:flex;align-items:center;gap:10px;text-align:left;font:600 .88rem var(--body);cursor:pointer;min-height:58px}.home-action .ha-icon{display:grid;place-items:center;width:34px;height:34px;flex:none;border-radius:10px;background:var(--tint);font-size:1.05rem}.home-action:active{transform:scale(.985)}.home-list{display:flex;flex-direction:column;gap:0}.home-entry{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);min-width:0}.home-entry:last-child{border-bottom:0;padding-bottom:0}.home-entry:first-child{padding-top:0}.home-entry .he-dot{width:9px;height:9px;border-radius:50%;flex:none}.home-entry .he-main{flex:1;min-width:0}.home-entry .he-title{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.home-entry .he-meta{font-size:.75rem;color:var(--muted)}.home-entry .he-amount{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}.home-empty{padding:14px;border:1px dashed var(--line);border-radius:12px;color:var(--muted);font-size:.86rem}.home-nav{display:none}
 @media(max-width:600px){.wrap{padding-top:14px;padding-bottom:calc(104px + env(safe-area-inset-bottom,0px))}.tabs{display:none}.home-nav{position:fixed;z-index:15;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(4,1fr);gap:2px;padding:7px max(10px,env(safe-area-inset-left,0px)) calc(7px + env(safe-area-inset-bottom,0px));background:var(--card);border-top:1px solid var(--line);backdrop-filter:blur(16px)}.home-nav button{border:0;background:transparent;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:2px;padding:5px 2px;font:500 .67rem var(--body);border-radius:9px}.home-nav button .ni{font-size:1.18rem;line-height:1.3}.home-nav button[aria-selected="true"]{color:var(--accent);font-weight:700;background:var(--infobg)}.fab{bottom:calc(78px + env(safe-area-inset-bottom,0px))}}
+
+/* Automobil 2.1: service planner, documents and hybrid charging */
+.feature-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:11px}
+.feature-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.feature-head h2{font:700 1.08rem var(--display);margin:0}
+.feature-muted{font-size:.76rem;color:var(--muted)}
+.service-row,.doc-row{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+.service-row:first-child,.doc-row:first-child{border-top:0}
+.service-main,.doc-main{flex:1;min-width:0}
+.service-main b,.doc-main b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.service-main small,.doc-main small{display:block;color:var(--muted);font-size:.75rem}
+.service-status{font-size:.7rem;font-weight:700;border-radius:20px;padding:4px 8px;white-space:nowrap;background:var(--infobg);color:var(--accent)}
+.service-status.due{background:rgba(220,70,50,.12);color:#d45b4b}
+.feature-form{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.feature-form label{font-size:.78rem;color:var(--muted);display:flex;flex-direction:column;gap:5px}
+.feature-form input,.feature-form select{min-width:0;width:100%;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--fg);padding:10px;font:inherit}
+.feature-form .wide{grid-column:1/-1}
+.feature-btn{border:1px solid var(--line);border-radius:9px;padding:9px 12px;background:var(--tint);color:var(--fg);font:600 .82rem var(--body)}
+.doc-icon{width:34px;height:34px;display:grid;place-items:center;background:var(--tint);border-radius:9px;flex:none}
+@media(max-width:440px){.feature-form{grid-template-columns:1fr}.feature-form .wide{grid-column:auto}}
+
 </style>
 <title>Automobil</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Figtree:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap">
@@ -197,6 +217,74 @@ textarea{resize:vertical}
 button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 @media (max-width:440px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (prefers-reduced-motion:no-preference){.vcard,.tile{transition:border-color .15s}}
+
+/* AUTOMOBIL 3.0 — premium mobile cockpit */
+:root[data-theme="dark"]{
+  --bg:#080d16;--card:#111a28;--fg:#edf4ff;--muted:#91a2ba;--line:#243248;--tint:#17243a;
+  --accent:#168cff;--accent-fg:#fff;--ok:#49d6a0;--warn:#ffbd59;--bad:#ff6b78;
+  --okbg:#102b2b;--warnbg:#342719;--badbg:#351c29;--infobg:#102b48;--scrim:rgba(2,7,15,.78);
+  --odo-bg:#050a12;--odo-fg:#f3f8ff;--odo-line:#263b57;
+  --s1:#299cff;--s2:#ff8a4c;--s3:#42d6a0;--s4:#ffc45e;--s5:#c18cff;color-scheme:dark
+}
+html,body{background:var(--bg)}
+body{font-size:14px;background:radial-gradient(ellipse at 50% -18%,rgba(22,140,255,.16),transparent 42%),var(--bg)}
+.wrap{max-width:520px;padding:calc(12px + env(safe-area-inset-top,0px)) 13px calc(96px + env(safe-area-inset-bottom,0px));gap:11px}
+header{align-items:center;padding:2px 2px 5px}
+h1{font-size:1.55rem;letter-spacing:-.04em;font-weight:800}
+.sub{font-size:.76rem;color:#91a2ba}
+.ghost{border-color:#2b3c55;background:#121e30;border-radius:11px;padding:9px 11px;font-size:.78rem}
+.tabs{display:none}
+.view{gap:10px}
+.home-hero{border:1px solid #244c78;border-radius:17px;background:linear-gradient(135deg,#10243e 0%,#0d1a2c 58%,#102d50 100%);padding:15px;gap:10px;box-shadow:0 12px 30px rgba(0,0,0,.24)}
+.home-kicker{color:#7dbfff;font-size:.62rem;letter-spacing:.14em}
+.home-car{font-size:1.24rem}
+.home-plate{color:#a8bdd7;font-size:.72rem}
+.home-odo{font-size:clamp(2rem,9vw,2.55rem);color:#f4f8ff}
+.home-odo small{color:#8eadd0}
+.home-foot{color:#a9bdd5;font-size:.7rem}
+.home-head h2{font-size:1rem}
+.home-head span{font-size:.7rem}
+.home-kpis{gap:7px}
+.home-kpi{background:linear-gradient(145deg,#141f30,#101927);border:1px solid #25364e;border-radius:12px;padding:10px;gap:3px}
+.home-kpi .ki{font-size:.9rem}
+.home-kpi b{font-size:1.12rem;color:#f1f6ff}
+.home-kpi small{font-size:.68rem}
+.home-actions{gap:7px}
+.home-action{min-height:50px;padding:9px;border-radius:11px;background:#111c2c;border-color:#26374f;font-size:.78rem}
+.home-action .ha-icon{width:30px;height:30px;border-radius:9px;background:#102e50;color:#66b7ff;font-size:.95rem}
+.card,.feature-card{background:linear-gradient(145deg,#121d2c,#101927);border-color:#25364e;border-radius:13px;padding:12px;gap:9px}
+.card h3,.feature-head h2{font-size:.96rem}
+.tile{background:#121d2c;border-color:#26364d;border-radius:11px;padding:9px}
+.tile b{font-size:1.16rem}
+.tile span,.tile i{font-size:.68rem}
+.vcard{background:#111b2a;border-color:#273850;border-radius:14px}
+.vphoto{background:#17263a}
+.vbody{padding:11px;gap:9px}
+.vname{font-size:1.08rem}
+.vstats{gap:5px;padding-top:8px}
+.vstats b{font-size:.92rem}
+.vstats span{font-size:.64rem}
+.rows{background:#111b2a;border-color:#26364e;border-radius:11px}
+.erow{padding:9px 10px;gap:8px}
+.chip{background:#111b2a;border-color:#2a3a52;font-size:.76rem;padding:6px 10px}
+.chip[aria-pressed="true"]{background:#123a62;color:#a8d7ff;border-color:#247dc4}
+.btn{background:#17243a;border-color:#2b3e59;border-radius:10px;font-size:.86rem}
+.btn.pri,.fab{background:linear-gradient(135deg,#168cff,#0867d8);border-color:#168cff;color:white;box-shadow:0 7px 20px rgba(0,115,230,.25)}
+.addv{border-color:#31547a;color:#9dccff;background:#0d1929;font-size:.86rem}
+.fab{right:16px;bottom:calc(78px + env(safe-area-inset-bottom,0px));padding:12px 17px;font-size:.88rem}
+.home-nav{grid-template-columns:repeat(4,1fr);background:rgba(12,20,33,.94);border-top:1px solid #26364e;backdrop-filter:blur(20px);padding-top:8px}
+.home-nav button{font-size:.65rem;gap:3px}
+.home-nav button .ni{font-size:1.12rem}
+.home-nav button[aria-selected="true"]{color:#62b7ff;background:#102a47}
+.sheet{background:rgba(1,5,12,.78);backdrop-filter:blur(5px)}
+.panel{background:#111b2a;border:1px solid #2a3c56;border-bottom:0;border-radius:19px 19px 0 0;max-width:520px;gap:11px;padding-top:17px}
+.panel h2{font-size:1.14rem}
+input,textarea,select{background:#0b1422;border-color:#2a3c56;border-radius:9px}
+.note.i{background:#102b48;color:#b9dcff}
+.toast{background:#e8f3ff;color:#081321;border:1px solid #82c5ff}
+.toast button{color:#081321}
+@media(min-width:700px){.wrap{margin:18px auto;border:1px solid #1d2c40;border-radius:24px;min-height:calc(100vh - 36px);box-shadow:0 18px 70px rgba(0,0,0,.3)}body{background:#050912}}
+@media(max-width:380px){.home-kpi{padding:9px}.home-kpi b{font-size:1.02rem}.home-action{gap:7px;padding:8px;font-size:.74rem}}
 </style>
 
 </head>
@@ -204,13 +292,13 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 <div class="wrap">
   <header>
     <div><h1>Automobil</h1><p class="sub" id="sub">Načítám…</p></div>
-    <button class="ghost" id="backup" type="button">Záloha a data</button>
+    <button class="ghost" id="backup" type="button">Záloha dat</button>
   </header>
   <div class="tabs" role="tablist">
     <button type="button" role="tab" id="t-home">Přehled</button>
     <button type="button" role="tab" id="t-garage">Garáž</button>
     <button type="button" role="tab" id="t-log">Záznamy</button>
-    <button type="button" role="tab" id="t-stats">Přehled</button>
+    <button type="button" role="tab" id="t-stats">Statistiky</button>
   </div>
   <p id="sampleNote" class="note w" hidden>Ukázková data. Zmizí, až přidáš první vlastní vozidlo.</p>
   <p id="backupNote" class="note w" hidden></p>
@@ -236,6 +324,21 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 <button class="fab" id="add" type="button">+ Zapsat</button>
 <div class="toast" id="toast" role="status" hidden><span id="toast-t"></span><button type="button" id="toast-b" hidden></button></div>
 
+<!-- service planner -->
+<div class="sheet" id="ssheet" hidden>
+  <form class="panel" id="sform" autocomplete="off">
+    <h2>Servisní položka</h2>
+    <label>Vozidlo<select id="s-veh" required></select></label>
+    <label>Co hlídat<input id="s-name" required maxlength="90" placeholder="Např. výměna oleje"></label>
+    <div class="feature-form">
+      <label>Termín<input id="s-date" type="date"></label>
+      <label>Limit kilometrů<input id="s-km" inputmode="numeric" placeholder="např. 160000"></label>
+    </div>
+    <label>Poznámka<input id="s-note" maxlength="160" placeholder="Nepovinné"></label>
+    <div class="row"><button class="btn" type="submit">Uložit</button><button class="ghost" type="button" id="s-cancel">Zrušit</button></div>
+  </form>
+</div>
+<input id="docFile" type="file" accept="image/*,.pdf" hidden>
 <!-- vehicle -->
 <div class="sheet" id="vsheet" hidden>
   <form class="panel" id="vform" autocomplete="off" novalidate>
@@ -307,6 +410,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
       <label><span id="e-km-t">Stav km</span><input id="e-km" inputmode="numeric"></label>
     </div>
     <div id="e-fuel" style="display:flex;flex-direction:column;gap:12px">
+      <label class="check" id="e-charge-wrap" hidden><input type="checkbox" id="e-charge"><span>Elektrické nabíjení (kWh)</span></label>
       <div class="row3">
         <label><span id="e-qty-t">Litrů</span><input id="e-qty" inputmode="decimal" placeholder="42,5"></label>
         <label><span id="e-unit-t">Kč/l</span><input id="e-unit" inputmode="decimal"></label>
@@ -408,18 +512,18 @@ const kmBetween=(pts,a,b)=>Math.max(0,odoAt(pts,serial(b))-odoAt(pts,serial(a)-1
 function makeCtx(vehicles,entries){
   return vehicles.map(v=>{
     const es=entries.filter(e=>e.vid===v.id);
-    return {v,es,pts:odoPoints(v,es),segs:consumption(es.filter(e=>e.kind==="fuel"))};
+    return {v,es,pts:odoPoints(v,es),segs:consumption(es.filter(e=>e.kind==="fuel"&&e.energyType!=="electric"))};
   });
 }
 /* everything the app reports for a set of vehicles between two days, inclusive */
 function periodStats(ctx,a,b,groupOf){
-  const out={cost:0,fuelCost:0,groups:{},cats:{},km:0,dist:0,qty:0,count:0,mixed:false,unit:null,fuelQty:0};
+  const out={cost:0,fuelCost:0,electricCost:0,electricQty:0,groups:{},cats:{},km:0,dist:0,qty:0,count:0,mixed:false,unit:null,fuelQty:0};
   for(const c of ctx){
     for(const e of c.es){
       if(e.date<a||e.date>b)continue;
       const amt=e.kind==="fuel"?e.total:e.amount,cat=e.kind==="fuel"?"fuel":e.cat,g=e.kind==="fuel"?"fuel":groupOf(e.cat);
       out.cost+=amt;out.count++;out.groups[g]=(out.groups[g]||0)+amt;out.cats[cat]=(out.cats[cat]||0)+amt;
-      if(e.kind==="fuel"){out.fuelCost+=amt;out.fuelQty+=e.qty}
+      if(e.kind==="fuel"){if(e.energyType==="electric"){out.electricCost+=amt;out.electricQty+=e.qty}else{out.fuelCost+=amt;out.fuelQty+=e.qty}}
     }
     out.km+=kmBetween(c.pts,a,b);
     const unit=c.v.unit;let used=false;
@@ -501,7 +605,7 @@ const MOTO=`<svg viewBox="0 0 200 100" fill="none" aria-hidden="true"><circle cx
 const shape=v=>v.type==="moto"?MOTO:CAR;
 
 /* ---------- state ---------- */
-let vehicles=[],entries=[],photos={},meta={lastBackup:null},sample=false;
+let vehicles=[],entries=[],photos={},meta={lastBackup:null},sample=false,services=[],documents=[];
 let view="home",vsel="all",kindF="all",period="m",year=+todayIso.slice(0,4),metric="cost",selBucket=null,logLimit=120;
 try{const v=localStorage.getItem("automobil-view");if(["home","garage","log","stats"].includes(v))view=v}catch(e){}
 const unitAttach=()=>vehicles.forEach(v=>v.unit=unitOf(v));
@@ -514,7 +618,7 @@ function sanitize(d){
   const vs=(Array.isArray(d.vehicles)?d.vehicles:[]).filter(v=>v&&v.id&&v.name).map(v=>({id:String(v.id),type:v.type==="moto"?"moto":"auto",name:String(v.name).slice(0,60),plate:String(v.plate||"").slice(0,12),year:Number.isInteger(+v.year)&&+v.year>0?+v.year:"",fuel:fuels.includes(v.fuel)?v.fuel:"benzin",startKm:v.startKm===""||v.startKm==null||isNaN(+v.startKm)?"":+v.startKm,since:isDate(v.since)?v.since:"",price:v.price===""||v.price==null||isNaN(+v.price)?"":+v.price,note:String(v.note||"").slice(0,500),retired:v.retired&&isDate(v.retired.date)?{date:v.retired.date,why:String(v.retired.why||"Jiné").slice(0,30),sold:v.retired.sold===""||v.retired.sold==null||isNaN(+v.retired.sold)?"":+v.retired.sold}:null}));
   const ids=new Set(vs.map(v=>v.id));
   const es=(Array.isArray(d.entries)?d.entries:[]).filter(e=>e&&e.id&&ids.has(e.vid)&&isDate(e.date)).map(e=>e.kind==="fuel"
-    ?{id:String(e.id),vid:e.vid,kind:"fuel",date:e.date,km:+e.km||0,qty:+e.qty||0,total:+e.total||0,full:!!e.full,missed:!!e.missed,station:String(e.station||"").slice(0,60),note:String(e.note||"").slice(0,200)}
+    ?{id:String(e.id),vid:e.vid,kind:"fuel",energyType:e.energyType==="electric"?"electric":"fuel",date:e.date,km:+e.km||0,qty:+e.qty||0,total:+e.total||0,full:!!e.full,missed:!!e.missed,station:String(e.station||"").slice(0,60),note:String(e.note||"").slice(0,200)}
     :{id:String(e.id),vid:e.vid,kind:"cost",date:e.date,km:+e.km||0,cat:CATS.some(c=>c[0]===e.cat)?e.cat:"ost",amount:+e.amount||0,what:String(e.what||"").slice(0,80),note:String(e.note||"").slice(0,200)});
   return {vehicles:vs,entries:es};
 }
@@ -581,15 +685,66 @@ function renderHome(ctx){
   const lastKm=primary&&primary.pts.length?Math.max(...primary.pts.map(p=>p.km)):(primary?.v.startKm||0),recent=[...entries].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,5),monthName=P(todayIso).toLocaleDateString("cs-CZ",{month:"long",year:"numeric"});
   const car=primary?`<section class="home-hero"><div class="home-top"><div><div class="home-kicker">Vybrané vozidlo</div><div class="home-car">${esc(primary.v.name)}</div><div class="home-plate">${esc([primary.v.plate,primary.v.year,FUELS[primary.v.fuel]?.n].filter(Boolean).join(" · ")||"Osobní vozidlo")}</div></div><span style="font-size:1.5rem">🚘</span></div><div class="home-odo">${fN(lastKm)}<small>km</small></div><div class="home-foot"><span>${active.length} ${pl(active.length,"vozidlo v provozu","vozidla v provozu","vozidel v provozu")}</span><span>Aktuální stav tachometru</span></div></section>`:`<div class="home-empty">Zatím nemáš přidané žádné vozidlo. Přidej první auto nebo motorku a začni evidovat provoz.</div>`;
   const stat=(ic,val,label,detail)=>`<div class="home-kpi"><span class="ki">${ic}</span><b>${val}</b><small>${label}${detail?` · ${detail}`:""}</small></div>`;
-  const title=e=>e.kind==="fuel"?`Tankování · ${fN(e.qty,e.qty%1?2:0)} ${unitOf(vById(e.vid))}`:(e.what||catName(e.cat)),amount=e=>e.kind==="fuel"?e.total:e.amount;
+  const title=e=>e.kind==="fuel"?(e.energyType==="electric"?`Nabíjení · ${fN(e.qty,2)} kWh`:`Tankování · ${fN(e.qty,e.qty%1?2:0)} ${unitOf(vById(e.vid))}`):(e.what||catName(e.cat)),amount=e=>e.kind==="fuel"?e.total:e.amount;
   $("homeView").innerHTML=`${car}<div class="home-head"><h2>Provozní přehled</h2><span>${esc(monthName)}</span></div><div class="home-kpis">${stat("💳",kc0(thisMonth.cost),"Náklady tento měsíc",`${thisMonth.count} záznamů`)}${stat("📅",kc0(thisYear.cost),"Náklady letos",`${fN(Math.round(thisYear.km))} km`)}${stat("🛣️",fN(Math.round(all.km))+" km","Celkem evidováno","všechna vozidla")}${stat("📉",all.perKm!=null?fN(all.perKm,2)+" Kč":"–","Průměrné náklady","na kilometr")}</div>
   <div class="home-head"><h2>Rychlé akce</h2><span>Nový záznam</span></div><div class="home-actions"><button type="button" class="home-action" data-home-add="fuel"><span class="ha-icon">⛽</span>Tankování</button><button type="button" class="home-action" data-home-add="cost"><span class="ha-icon">🔧</span>Servis / náklad</button><button type="button" class="home-action" data-home-add="vehicle"><span class="ha-icon">🚗</span>Přidat vozidlo</button><button type="button" class="home-action" data-home-add="stats"><span class="ha-icon">📊</span>Statistiky</button></div>
   <section class="card"><div class="home-head"><h2>Poslední záznamy</h2><span>${entries.length} celkem</span></div>${recent.length?`<div class="home-list">${recent.map(e=>{const v=vById(e.vid),col=e.kind==="fuel"?groupCol("fuel"):groupCol(groupOf(e.cat));return `<button type="button" class="home-entry" data-home-entry="${esc(e.id)}" style="width:100%;background:transparent;color:var(--fg);text-align:left;cursor:pointer"><i class="he-dot" style="background:${col}"></i><span class="he-main"><span class="he-title">${esc(title(e))}</span><span class="he-meta">${fmtD(e.date)} · ${esc(v?.name||"Vozidlo")}</span></span><b class="he-amount">${kc0(amount(e))}</b></button>`}).join("")}</div>`:`<div class="home-empty">Zatím zde nejsou žádné záznamy. První tankování nebo náklad přidáš přes rychlé akce.</div>`}</section>
+  <section class="feature-card" id="servicePanel">
+    <div class="feature-head"><h2>Servisní plán</h2><button class="feature-btn" type="button" id="serviceAdd">+ Přidat</button></div>
+    <div id="serviceRows"></div>
+    <div class="feature-muted">Termíny a kilometrové limity se hlídají přímo v aplikaci.</div>
+  </section>
+  <section class="feature-card">
+    <div class="feature-head"><h2>Dokumenty a faktury</h2><button class="feature-btn" type="button" id="docAdd">+ Nahrát</button></div>
+    <div id="docRows"></div>
+    <div class="feature-muted">Dokumenty jsou uloženy lokálně a lze je přenést zálohou mezi zařízeními.</div>
+  </section>
   <section class="card"><div class="home-head"><h2>Vozidla v garáži</h2><button type="button" class="ghost" data-home-garage>Otevřít garáž</button></div>${active.length?active.map(c=>`<div class="own"><span>${esc(c.v.name)}</span><b>${fN(c.pts.length?Math.max(...c.pts.map(p=>p.km)):c.v.startKm||0)} km</b></div>`).join(""):`<div class="home-empty">Žádné aktivní vozidlo.</div>`}</section>`;
+  renderFeatures();
+  $("homeView").querySelector("#serviceAdd")?.addEventListener("click",openService);
+  $("homeView").querySelector("#docAdd")?.addEventListener("click",()=>{if(!vehicles.length){toast("Nejdřív přidej vozidlo.");return}$("docFile").click()});
+  $("homeView").querySelector("#serviceRows")?.addEventListener("click",async e=>{const b=e.target.closest("[data-service-del]");if(!b)return;services=services.filter(s=>s.id!==b.dataset.serviceDel);await persistFeatures();renderFeatures();toast("Položka odstraněna")});
+  $("homeView").querySelector("#docRows")?.addEventListener("click",async e=>{const open=e.target.closest("[data-doc-open]"),del=e.target.closest("[data-doc-del]");if(open){const d=documents.find(x=>x.id===open.dataset.docOpen);if(!d)return;const w=window.open();if(w)w.document.write(`<title>${esc(d.name)}</title><iframe src="${d.data}" style="border:0;width:100%;height:100vh"></iframe>`);else toast("Povol otevření nového okna pro dokument.")}if(del){documents=documents.filter(x=>x.id!==del.dataset.docDel);await persistFeatures();renderFeatures();toast("Dokument odstraněn")}});
   $("homeView").querySelectorAll("[data-home-add]").forEach(b=>b.addEventListener("click",()=>{const k=b.dataset.homeAdd;if(k==="vehicle")openVehicle(null);else if(k==="stats"){view="stats";saveView();render()}else openEntry(null,activeV()[0]?.id)}));
   $("homeView").querySelectorAll("[data-home-entry]").forEach(b=>b.addEventListener("click",()=>openEntry(b.dataset.homeEntry)));
   $("homeView").querySelector("[data-home-garage]")?.addEventListener("click",()=>{view="garage";saveView();render();window.scrollTo(0,0)});
 }
+
+
+function persistFeatures(){return Promise.all([Store.set("automobil-services-v1",services),Store.set("automobil-documents-v1",documents)]);}
+function serviceState(s){
+  const v=vById(s.vid),km=v?Math.max(+v.startKm||0,...entries.filter(e=>e.vid===v.id).map(e=>+e.km||0)):0;
+  const dateDue=s.date&&s.date<=todayIso,kmDue=s.km&&km>=+s.km;
+  return {due:!!(dateDue||kmDue),label:kmDue?"Limit km dosažen":dateDue?"Termín uplynul":"Naplánováno",km};
+}
+function renderFeatures(){
+  const sr=$("serviceRows"),dr=$("docRows");if(!sr||!dr)return;
+  const ordered=[...services].sort((a,b)=>{const aa=serviceState(a).due?0:1,bb=serviceState(b).due?0:1;return aa-bb||(a.date||"9999").localeCompare(b.date||"9999")});
+  sr.innerHTML=ordered.length?ordered.map(s=>{const v=vById(s.vid),st=serviceState(s);return `<div class="service-row"><span class="doc-icon">🔧</span><span class="service-main"><b>${esc(s.name)}</b><small>${esc(v?.name||"Vozidlo")}${s.date?" · "+fmtD(s.date):""}${s.km?" · "+fN(s.km)+" km":""}</small></span><span class="service-status ${st.due?"due":""}">${st.label}</span><button class="feature-btn" type="button" data-service-del="${esc(s.id)}" aria-label="Smazat servisní položku">×</button></div>`}).join(""):`<div class="home-empty">Zatím nemáš naplánovaný žádný servis.</div>`;
+  dr.innerHTML=documents.length?[...documents].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,8).map(d=>`<div class="doc-row"><span class="doc-icon">${d.type==="application/pdf"?"📄":"🖼️"}</span><span class="doc-main"><b>${esc(d.name)}</b><small>${esc(vById(d.vid)?.name||"Vozidlo")} · ${fmtD(d.date)} · ${fN(d.size/1024,0)} kB</small></span><button class="feature-btn" type="button" data-doc-open="${esc(d.id)}">Otevřít</button><button class="feature-btn" type="button" data-doc-del="${esc(d.id)}">×</button></div>`).join(""):`<div class="home-empty">Zatím zde nejsou uložené dokumenty ani faktury.</div>`;
+}
+function openService(){
+  if(!vehicles.length){toast("Nejdřív přidej vozidlo.");return}
+  $("s-veh").innerHTML=vehicles.map(v=>`<option value="${esc(v.id)}">${esc(v.name)}</option>`).join("");
+  $("s-date").value="";$("s-km").value="";$("s-name").value="";$("s-note").value="";
+  $("ssheet").hidden=false;lock(true);
+}
+$("s-cancel").addEventListener("click",closeTop);
+$("sform").addEventListener("submit",async e=>{
+  e.preventDefault();const name=$("s-name").value.trim(),km=num($("s-km").value),date=$("s-date").value;
+  if(!name)return; if(km!==null&&(Number.isNaN(km)||km<=0)){toast("Zkontroluj kilometrový limit.");return}
+  if(!date&&km===null){toast("Vyplň termín nebo kilometrový limit.");return}
+  services.push({id:uid(),vid:$("s-veh").value,name,date,km:km||null,note:$("s-note").value.trim()});
+  await persistFeatures();closeTop();render();toast("Servisní položka uložena");
+});
+$("docFile").addEventListener("change",e=>{
+  const file=e.target.files?.[0];if(!file)return;
+  if(file.size>8*1024*1024){toast("Soubor je příliš velký. Limit je 8 MB.");e.target.value="";return}
+  const reader=new FileReader();reader.onload=async()=>{
+    documents.push({id:uid(),vid:activeV()[0]?.id||vehicles[0].id,name:file.name,type:file.type||"application/octet-stream",size:file.size,date:todayIso,data:String(reader.result)});
+    const ok=await persistFeatures();renderFeatures();toast(ok?"Dokument uložen":"Dokument se nepodařilo uložit");e.target.value="";
+  };reader.readAsDataURL(file);
+});
 
 function renderPick(){
   if(vsel!=="all"&&vsel!=="active"&&!vById(vsel))vsel="all";
@@ -661,7 +816,7 @@ function renderLog(ctx){
     return `<section class="month"><div class="mhead"><h3 class="h3">${MONTHS[+mo-1]} ${y}</h3><b>${kc0(sumM[m.k])}</b></div><div class="rows">${m.rows.map(e=>{
       const v=vById(e.vid),s=segById[e.id];
       const col=e.kind==="fuel"?groupCol("fuel"):groupCol(groupOf(e.cat));
-      const title=e.kind==="fuel"?`Tankování ${fN(e.qty,e.qty%1?2:0)} ${unitOf(v)}${e.full?"":" (doplnění)"}`:(e.what||catName(e.cat));
+      const title=e.kind==="fuel"?(e.energyType==="electric"?`Nabíjení ${fN(e.qty,2)} kWh`:`Tankování ${fN(e.qty,e.qty%1?2:0)} ${unitOf(v)}${e.full?"":" (doplnění)"}`):(e.what||catName(e.cat));
       const bits=[fmtD(e.date)];if(many)bits.push(esc(v.name));if(e.km)bits.push(fN(e.km)+" km");if(e.kind==="fuel"&&e.station)bits.push(esc(e.station));if(e.kind==="cost"&&e.what)bits.push(catName(e.cat));
       return `<button type="button" class="erow" data-e="${esc(e.id)}"><span class="edot" style="background:${col}"></span><span style="min-width:0"><span class="et" style="display:block">${esc(title)}</span><span class="em" style="display:block">${bits.join(" · ")}</span></span><span class="er"><b>${kc0(e.kind==="fuel"?e.total:e.amount)}</b>${s?`<small>${fN(s.val,1)} ${per100(unitOf(v))}</small>`:e.kind==="fuel"&&e.qty?`<small>${fN(e.total/e.qty,2)} Kč/${unitOf(v)}</small>`:""}</span></button>`}).join("")}</div></section>`}).join("")
     +(list.length>logLimit?`<button type="button" class="btn" id="more">Zobrazit další (${list.length-logLimit})</button>`:"");
@@ -694,13 +849,17 @@ function renderStats(){
   const idx=ys.indexOf(year);
   let html=`<div class="pctl"><div class="seg2"><button type="button" data-p="m" aria-pressed="${period==="m"}">Po měsících</button><button type="button" data-p="y" aria-pressed="${period==="y"}">Po letech</button></div>
     ${period==="m"?`<div class="yearnav"><button type="button" id="y-prev" aria-label="Předchozí rok" ${idx<=0?"disabled":""}>‹</button><b>${year}</b><button type="button" id="y-next" aria-label="Další rok" ${idx>=ys.length-1?"disabled":""}>›</button></div>`:""}</div>`;
+  if(single){
+    const vc=c[0],lastKm=vc.pts.length?Math.max(...vc.pts.map(p=>p.km)):(single.startKm||0);
+    html+=`<section class="feature-card"><div class="feature-head"><h2>${esc(single.name)}</h2><span class="feature-muted">${esc(single.plate||"")}</span></div><div class="home-odo" style="color:var(--fg)">${fN(lastKm)}<small style="color:var(--muted)">km</small></div><div class="home-kpis"><div class="home-kpi"><b>${kc0(s.cost)}</b><small>Náklady za zvolené období</small></div><div class="home-kpi"><b>${s.perKm!=null?fN(s.perKm,2)+" Kč":"–"}</b><small>Náklady na kilometr</small></div></div></section>`;
+  }
   const tiles=[
     ["Náklady celkem",kc0(s.cost),`${s.count} ${pl(s.count,"záznam","záznamy","záznamů")}`],
     ["Průměr za měsíc",mo?kc0(s.cost/mo):"–",mo?`za ${mo} ${pl(mo,"měsíc","měsíce","měsíců")}`:""],
     ["Náklady na km",s.perKm!=null?fN(s.perKm,2)+" Kč":"–","vše včetně paliva"],
     ["Spotřeba",s.cons!=null?fN(s.cons,1):"–",s.cons!=null?per100(unit):s.mixed?"různá paliva, vyber vozidlo":"chybí dvě plné nádrže"],
     ["Najeto",fN(Math.round(s.km))+" km",mo&&s.km?`${fN(Math.round(s.km/mo))} km za měsíc`:""],
-    ["Palivo",kc0(s.fuelCost),s.cost?`${fN(s.fuelCost/s.cost*100)} % nákladů`:""]
+    ["Palivo",kc0(s.fuelCost),s.cost?`${fN(s.fuelCost/s.cost*100)} % nákladů`:""],["Elektřina",kc0(s.electricCost),s.electricQty?`${fN(s.electricQty,1)} kWh`:"bez nabíjení"]
   ];
   html+=`<div class="tiles">${tiles.map(([l,v,n])=>`<div class="tile"><span>${l}</span><b>${v}</b><i>${esc(n)}</i></div>`).join("")}</div>`;
   const ms=[["cost","Náklady"],...(canCons?[["cons","Spotřeba"]]:[]),["km","Kilometry"],["perkm","Kč/km"]];
@@ -867,7 +1026,7 @@ let editE=null,eKind="fuel",touched=[],kmWarned=null;const typed=new Set();
 $("e-cat").innerHTML=CATS.map(c=>`<option value="${c[0]}">${c[1]}</option>`).join("");
 function setKind(k){eKind=k;[...$("e-kind").children].forEach(b=>b.setAttribute("aria-pressed",b.dataset.k===k));$("e-fuel").hidden=k!=="fuel";$("e-cost").hidden=k==="fuel";labels()}
 function labels(){
-  const v=vById($("e-veh").value);if(!v)return;const u=unitOf(v),el=v.fuel==="elektro";
+  const v=vById($("e-veh").value);if(!v)return;const electric=$("e-charge")?.checked&&v.fuel==="hybrid",u=electric?"kWh":unitOf(v),el=v.fuel==="elektro";$("e-charge-wrap").hidden=v.fuel!=="hybrid";
   $("e-qty-t").textContent=u==="l"?"Litrů":u;$("e-unit-t").textContent=`Kč/${u}`;$("e-full-t").textContent=el?"Nabito na plno":"Plná nádrž";
   $("e-km-t").textContent=eKind==="fuel"?"Stav km":"Stav km (nepovinné)";
   const es=entries.filter(e=>e.vid===v.id&&e.km>0&&e.id!==editE);
@@ -877,7 +1036,8 @@ function labels(){
   $("e-unit").placeholder=lastF&&lastF.qty?fN(lastF.total/lastF.qty,2):"";
 }
 $("e-kind").addEventListener("click",e=>{const b=e.target.closest("[data-k]");if(b)setKind(b.dataset.k)});
-$("e-veh").onchange=labels;
+$("e-veh").onchange=()=>{if($("e-charge"))$("e-charge").checked=false;labels()};
+$("e-charge").onchange=labels;
 /* any two of quantity, unit price and total give the third */
 ["e-qty","e-unit","e-total"].forEach(id=>$(id).addEventListener("input",()=>{
   touched=[id,...touched.filter(x=>x!==id)].slice(0,2);typed.add(id);if(touched.length<2)return;
@@ -901,7 +1061,7 @@ function openEntry(id,vid){
   $("e-veh").value=pre;
   $("e-title").textContent=e?"Upravit záznam":"Nový záznam";
   setKind(e?e.kind:"fuel");
-  $("e-kind").hidden=!!e;
+  $("e-charge").checked=!!(e&&e.energyType==="electric");$("e-kind").hidden=!!e;
   $("e-date").value=e?e.date:todayIso;$("e-km").value=e&&e.km?e.km:"";
   $("e-qty").value=e&&e.kind==="fuel"?fN(e.qty,2):"";$("e-unit").value=e&&e.kind==="fuel"&&e.qty?fN(e.total/e.qty,2):"";$("e-total").value=e&&e.kind==="fuel"?fN(e.total,2):"";
   $("e-full").checked=e&&e.kind==="fuel"?e.full:true;$("e-missed").checked=e&&e.kind==="fuel"?e.missed:false;$("e-station").value=e&&e.kind==="fuel"?e.station:"";
@@ -925,7 +1085,7 @@ $("eform").onsubmit=async ev=>{
     if(!q||Number.isNaN(q))return eErr("Doplň natankované množství.");
     const total=t&&!Number.isNaN(t)?t:(u&&!Number.isNaN(u)?+(q*u).toFixed(2):null);
     if(!total)return eErr("Doplň cenu celkem nebo cenu za jednotku.");
-    rec={kind:"fuel",vid,date,km,qty:q,total,full:$("e-full").checked,missed:$("e-missed").checked,station:$("e-station").value.trim(),note:$("e-note").value.trim()};
+    rec={kind:"fuel",energyType:$("e-charge").checked?"electric":"fuel",vid,date,km,qty:q,total,full:$("e-full").checked,missed:$("e-missed").checked,station:$("e-station").value.trim(),note:$("e-note").value.trim()};
   }else{
     const a=num($("e-amount").value);if(!a||Number.isNaN(a))return eErr("Doplň částku.");
     rec={kind:"cost",vid,date,km:km||0,cat:$("e-cat").value,amount:a,what:$("e-what").value.trim(),note:$("e-note").value.trim()};
@@ -964,10 +1124,10 @@ async function saveFile(name,type,content){
   try{const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),5000);return "download"}
   catch(e){toast("Soubor se nepodařilo uložit. Použij zálohu přes schránku.");return "fail"}
 }
-const backupJson=()=>JSON.stringify({app:"automobil",version:1,saved:todayIso,vehicles:vehicles.map(({unit,...v})=>v),entries,photos});
+const backupJson=()=>JSON.stringify({app:"automobil",version:2,saved:todayIso,vehicles:vehicles.map(({unit,...v})=>v),entries,photos,services,documents});
 let pending=null;
 $("backup").onclick=()=>{
-  $("b-size").textContent=sample?"Teď jsou tu jen ukázková data.":`${vehicles.length} ${pl(vehicles.length,"vozidlo","vozidla","vozidel")}, ${entries.length} ${pl(entries.length,"záznam","záznamy","záznamů")}, ${Object.keys(photos).length} ${pl(Object.keys(photos).length,"fotka","fotky","fotek")}${meta.lastBackup?`. Poslední záloha ${fmtD(meta.lastBackup)}.`:"."}`;
+  $("b-size").textContent=sample?"Teď jsou tu jen ukázková data.":"Lokální data v tomto iPhonu. Ruční záloha slouží pouze k ochraně dat. "+`${vehicles.length} ${pl(vehicles.length,"vozidlo","vozidla","vozidel")}, ${entries.length} ${pl(entries.length,"záznam","záznamy","záznamů")}, ${Object.keys(photos).length} ${pl(Object.keys(photos).length,"fotka","fotky","fotek")}${meta.lastBackup?`. Poslední záloha ${fmtD(meta.lastBackup)}.`:"."}`;
   pending=null;$("b-info").hidden=true;$("b-apply").hidden=true;$("b-text").value="";$("b-file").value="";$("bsheet").hidden=false;lock(true);
 };
 $("b-close").onclick=closeTop;
@@ -984,7 +1144,7 @@ $("b-copy").onclick=async()=>{
 function readBackup(txt){
   try{
     const d=JSON.parse(txt);if(d.app!=="automobil")throw 0;
-    const s=sanitize(d);pending={...s,photos:d.photos&&typeof d.photos==="object"?Object.fromEntries(Object.entries(d.photos).filter(([k,v])=>s.vehicles.some(x=>x.id===k)&&typeof v==="string"&&v.startsWith("data:image/"))):{}};
+    const s=sanitize(d);pending={...s,photos:d.photos&&typeof d.photos==="object"?Object.fromEntries(Object.entries(d.photos).filter(([k,v])=>s.vehicles.some(x=>x.id===k)&&typeof v==="string"&&v.startsWith("data:image/"))):{},services:Array.isArray(d.services)?d.services.filter(x=>x&&x.id&&s.vehicles.some(v=>v.id===x.vid)):[],documents:Array.isArray(d.documents)?d.documents.filter(x=>x&&x.id&&s.vehicles.some(v=>v.id===x.vid)&&typeof x.data==="string"):[]};
     $("b-info").textContent=`Záloha z ${isDate(d.saved)?fmtD(d.saved):"neznámého data"}: ${s.vehicles.length} ${pl(s.vehicles.length,"vozidlo","vozidla","vozidel")}, ${s.entries.length} ${pl(s.entries.length,"záznam","záznamy","záznamů")}. Nahradí všechno, co je teď v aplikaci.`;
     $("b-info").hidden=false;$("b-apply").hidden=false;
   }catch(e){pending=null;$("b-apply").hidden=true;$("b-info").textContent="Tohle není záloha z aplikace Automobil.";$("b-info").hidden=false}
@@ -994,8 +1154,8 @@ $("b-read").onclick=()=>readBackup($("b-text").value.trim());
 $("b-apply").onclick=async()=>{
   const b=$("b-apply");if(!pending||!armed(b,"Nahradit data zálohou","Klepni znovu, data se přepíšou"))return;
   const prev={vehicles,entries,photos,sample};
-  vehicles=pending.vehicles;entries=pending.entries;photos=pending.photos;sample=false;vsel="all";
-  await Store.set(PKEY,photos);
+  vehicles=pending.vehicles;entries=pending.entries;photos=pending.photos;services=pending.services||[];documents=pending.documents||[];sample=false;vsel="all";
+  await Store.set(PKEY,photos);await persistFeatures();
   if(await persist()){closeTop();render();toast("Data jsou obnovená",prev.sample?undefined:async()=>{({vehicles,entries,photos}=prev);await Store.set(PKEY,photos);await persist();render()})}
 };
 $("b-csv").onclick=()=>{
@@ -1003,7 +1163,7 @@ $("b-csv").onclick=()=>{
   const segs={};makeCtx(vehicles,entries).forEach(c=>c.segs.forEach(s=>segs[s.id]=s));
   const rows=[["Datum","Vozidlo","SPZ","Druh","Kategorie","Popis","Stav km","Množství","Jednotka","Cena za jednotku","Částka Kč","Plná nádrž","Spotřeba na 100 km","Poznámka"]];
   [...entries].sort((a,b)=>a.date.localeCompare(b.date)).forEach(e=>{const v=vById(e.vid),f=e.kind==="fuel";
-    rows.push([e.date,v.name,v.plate,f?"Tankování":"Náklad",f?"Palivo":catName(e.cat),f?e.station:e.what,e.km||"",f?dec(e.qty):"",f?unitOf(v):"",f&&e.qty?dec((e.total/e.qty).toFixed(2)):"",dec(f?e.total:e.amount),f?(e.full?"ano":"ne"):"",segs[e.id]?dec(segs[e.id].val.toFixed(2)):"",e.note])});
+    rows.push([e.date,v.name,v.plate,f?(e.energyType==="electric"?"Nabíjení":"Tankování"):"Náklad",f?"Palivo":catName(e.cat),f?e.station:e.what,e.km||"",f?dec(e.qty):"",f?(e.energyType==="electric"?"kWh":unitOf(v)):"",f&&e.qty?dec((e.total/e.qty).toFixed(2)):"",dec(f?e.total:e.amount),f?(e.full?"ano":"ne"):"",segs[e.id]?dec(segs[e.id].val.toFixed(2)):"",e.note])});
   saveFile(`automobil-zaznamy-${todayIso}.csv`,"text/csv","﻿"+rows.map(r=>r.map(q).join(";")).join("\r\n"));
 };
 
@@ -1015,6 +1175,8 @@ document.addEventListener("visibilitychange",()=>{if(!document.hidden){const b=t
     const s=sanitize(d);vehicles=s.vehicles;entries=s.entries;meta={lastBackup:d.meta&&isDate(d.meta.lastBackup)?d.meta.lastBackup:null};
     photos=(await Store.get(PKEY))||{};
   }else{const s=buildSample();vehicles=s.vehicles;entries=s.entries;sample=true}
+  services=(await Store.get("automobil-services-v1"))||[];
+  documents=(await Store.get("automobil-documents-v1"))||[];
   render();
 })();
 </script>
